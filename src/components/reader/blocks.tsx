@@ -68,7 +68,7 @@ function Callout({ block }: { block: Extract<Block, { k: "callout" }> }) {
         <span className="callout-icon" aria-hidden>
           <Icon className="size-4" />
         </span>
-        <span className="eyebrow">{block.kind}</span>
+        <span className="eyebrow inline-block first-letter:uppercase">{block.kind}</span>
       </div>
       <div className="callout-body">
         <Blocks blocks={block.children} />

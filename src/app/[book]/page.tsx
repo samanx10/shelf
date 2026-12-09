@@ -48,7 +48,7 @@ export default async function BookPage({ params }: PageProps<"/[book]">) {
           <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[minmax(0,1fr)_18rem] md:items-end md:py-24">
             <div>
               <p className="eyebrow">
-                {chapters.length} {entry.unit}s · {aboutHours(book.words)} · {book.parts.length} parts
+                {chapters.length} {entry.unit}s, {aboutHours(book.words)}, {book.parts.length} parts
               </p>
               <h1 className="mt-4 text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance">{book.title}</h1>
               <p className="mt-4 max-w-2xl text-base text-pretty text-white/75 sm:text-xl sm:leading-relaxed">{book.subtitle}</p>
@@ -66,7 +66,7 @@ export default async function BookPage({ params }: PageProps<"/[book]">) {
           {groups.map((g) => (
             <section key={g.name} aria-labelledby={`g-${g.name}`}>
               <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
-                <h2 id={`g-${g.name}`} className="eyebrow shrink-0">
+                <h2 id={`g-${g.name}`} className="shrink-0 text-base font-semibold tracking-tight text-sk-ink">
                   {g.name}
                 </h2>
                 {g.blurb && <p className="text-sm text-sk-muted">{g.blurb}</p>}

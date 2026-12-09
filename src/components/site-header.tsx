@@ -87,11 +87,12 @@ function SearchTrigger({ onDark }: { onDark: boolean }) {
 
 /**
  * Scroll-linked morph for the home header: at the top it is a full-width bar on the silk; over the first
- * 160px of scroll it eases into a floating, blurred pill. Progress lives in one CSS variable (--p) that
+ * 160px of scroll it eases into a floating, frosted rounded rectangle. Progress lives in one CSS variable (--p) that
  * the stylesheet interpolates, written at most once per frame.
  */
 function useScrollMorph() {
   const ref = useRef<HTMLElement>(null);
+  const [floating, setFloating] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -104,7 +105,7 @@ function useScrollMorph() {
       if (rounded === last) return;
       last = rounded;
       el.style.setProperty("--p", String(rounded));
-      el.toggleAttribute("data-floating", rounded >= 0.5);
+      setFloating(rounded >= 0.5);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -116,7 +117,7 @@ function useScrollMorph() {
       if (frame) cancelAnimationFrame(frame);
     };
   }, []);
-  return ref;
+  return { ref, floating };
 }
 
 function HeaderBar({ children, onDark, className = "" }: { children?: ReactNode; onDark: boolean; className?: string }) {
@@ -135,10 +136,10 @@ function HeaderBar({ children, onDark, className = "" }: { children?: ReactNode;
 
 /** Home only: fixed, and morphs from a flat bar into a floating pill as the page scrolls. */
 export function MorphHeader() {
-  const ref = useScrollMorph();
+  const { ref, floating } = useScrollMorph();
   return (
-    <header ref={ref} className="morph-nav fixed inset-x-0 top-0 z-40 text-white">
-      <HeaderBar onDark className="morph-bar" />
+    <header ref={ref} className="morph-nav fixed inset-x-0 top-0 z-40">
+      <HeaderBar onDark={!floating} className={`morph-bar ${floating ? "text-sk-ink" : "text-white"}`} />
     </header>
   );
 }
