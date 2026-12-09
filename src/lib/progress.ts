@@ -1,0 +1,127 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
+// Reading progress lives in localStorage: no account, no server, works offline.
+// (Optional sync across devices is a later phase; see docs/PLAN.md.)
+
+export type Position = {
+  book: string;
+  chapter: string;
+  chapterTitle: string;
+  chapterLabel: string;
+  anchor: string; // id of the paragraph or heading at the top of the screen
+  section: string; // nearest ## heading
+  snippet: string; // first words of that paragraph, to recognise the spot
+  pct: number; // 0..1 through the chapter
+  at: number; // epoch ms
+};
+
+export type ChapterProgress = { pct: number; done: boolean; at: number };
+
+export type ProgressState = {
+  v: 1;
+  last: Record<string, Position>; // per book
+  recent: Position[]; // newest first, one per chapter
+  chapters: Record<string, ChapterProgress>; // "book/chapter"
+};
+
+const KEY = "shelf:v1";
+const EMPTY: ProgressState = { v: 1, last: {}, recent: [], chapters: {} };
+
+let cached: ProgressState | null = null;
+const listeners = new Set<() => void>();
+
+function read(): ProgressState {
+  if (cached) return cached;
+  try {
+    const raw = localStorage.getItem(KEY);
+    const parsed = raw ? (JSON.parse(raw) as ProgressState) : null;
+    cached = parsed && parsed.v === 1 ? parsed : EMPTY;
+  } catch {
+    cached = EMPTY;
+  }
+  return cached;
+}
+
+function write(next: ProgressState) {
+  cached = next;
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {
+    /* private mode or full storage: keep it in memory */
+  }
+  listeners.forEach((l) => l());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === KEY) {
+      cached = null;
+      listener();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+/** Reads straight from storage (use in effects; hooks may still hold the server snapshot). */
+export function getProgress(): ProgressState {
+  return read();
+}
+
+export function useProgress(): ProgressState {
+  return useSyncExternalStore(subscribe, read, () => EMPTY);
+}
+
+export function savePosition(pos: Position) {
+  const s = read();
+  const key = `${pos.book}/${pos.chapter}`;
+  const prev = s.chapters[key];
+  const pct = Math.max(prev?.pct ?? 0, pos.pct);
+  write({
+    ...s,
+    last: { ...s.last, [pos.book]: pos },
+    recent: [pos, ...s.recent.filter((r) => !(r.book === pos.book && r.chapter === pos.chapter))].slice(0, 8),
+    // Reaching the end of a chapter marks it finished (it can be undone on the page).
+    chapters: { ...s.chapters, [key]: { pct, done: prev?.done || pct >= 0.98, at: pos.at } },
+  });
+}
+
+export function setChapterDone(book: string, chapter: string, done: boolean) {
+  const s = read();
+  const key = `${book}/${chapter}`;
+  const prev = s.chapters[key] ?? { pct: 0, done: false, at: Date.now() };
+  write({ ...s, chapters: { ...s.chapters, [key]: { ...prev, done, at: Date.now() } } });
+}
+
+export function lastAnywhere(s: ProgressState): Position | null {
+  return s.recent[0] ?? null;
+}
+
+export function finishedCount(s: ProgressState, book: string, chapters: string[]): number {
+  return chapters.filter((c) => s.chapters[`${book}/${c}`]?.done).length;
+}
+
+export function bookPercent(s: ProgressState, book: string, chapters: string[]): number {
+  if (!chapters.length) return 0;
+  const sum = chapters.reduce((acc, c) => {
+    const p = s.chapters[`${book}/${c}`];
+    return acc + (p?.done ? 1 : Math.min(p?.pct ?? 0, 1));
+  }, 0);
+  return Math.round((sum / chapters.length) * 100);
+}
+
+export function timeAgo(at: number): string {
+  const m = Math.round((Date.now() - at) / 60000);
+  if (m < 1) return "just now";
+  if (m < 60) return `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 24) return `${h} h ago`;
+  const d = Math.round(h / 24);
+  return d === 1 ? "yesterday" : `${d} days ago`;
+}

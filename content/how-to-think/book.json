@@ -1,0 +1,1574 @@
+{
+ "slug": "how-to-think",
+ "title": "How to Think in the AI Era",
+ "subtitle": "A visual field guide to sharper thinking, deeper focus and better judgment when machines do the busywork",
+ "author": "15 chapters, one rep at a time",
+ "chapterLabel": "Chapter",
+ "theme": "vivid",
+ "parts": [
+  {
+   "label": "Part I",
+   "name": "Why thinking matters more now",
+   "full": "Part I · Why thinking matters more now",
+   "lo": 1,
+   "hi": 3,
+   "blurb": "What AI is great at, what it quietly takes from you, and how your brain actually learns."
+  },
+  {
+   "label": "Part II",
+   "name": "The thinking toolkit",
+   "full": "Part II · The thinking toolkit",
+   "lo": 4,
+   "hi": 9,
+   "blurb": "Six tools that work in any field: framing, mental models, bets, systems, decisions and creativity."
+  },
+  {
+   "label": "Part III",
+   "name": "Thinking with AI",
+   "full": "Part III · Thinking with AI",
+   "lo": 10,
+   "hi": 12,
+   "blurb": "Delegate like a pro, verify like a sceptic and build with AI without losing your craft."
+  },
+  {
+   "label": "Part IV",
+   "name": "The long game",
+   "full": "Part IV · The long game",
+   "lo": 13,
+   "hi": 15,
+   "blurb": "Focus, taste and a personal thinking operating system that keeps compounding for decades."
+  }
+ ],
+ "words": 83207,
+ "chapters": [
+  {
+   "slug": "00-start-here",
+   "order": 0,
+   "kind": "front",
+   "num": null,
+   "label": "",
+   "title": "Start here",
+   "fullTitle": "Start here",
+   "words": 1874,
+   "minutes": 8,
+   "part": null,
+   "outline": [
+    {
+     "id": "who-this-book-is-for",
+     "text": "Who this book is for",
+     "level": 2
+    },
+    {
+     "id": "the-promise",
+     "text": "The promise",
+     "level": 2
+    },
+    {
+     "id": "what-makes-this-book-different",
+     "text": "What makes this book different",
+     "level": 2
+    },
+    {
+     "id": "the-map-of-the-book",
+     "text": "The map of the book",
+     "level": 2
+    },
+    {
+     "id": "how-to-read-it",
+     "text": "How to read it",
+     "level": 2
+    },
+    {
+     "id": "how-the-visual-elements-work",
+     "text": "How the visual elements work",
+     "level": 2
+    },
+    {
+     "id": "a-note-on-ai-honesty-and-change",
+     "text": "A note on AI, honesty and change",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "01-how-to-finish-this-book",
+   "order": 1,
+   "kind": "front",
+   "num": null,
+   "label": "",
+   "title": "How to finish this book",
+   "fullTitle": "How to finish this book",
+   "words": 4260,
+   "minutes": 19,
+   "part": null,
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "what-finished-means",
+     "text": "What \"finished\" means",
+     "level": 2
+    },
+    {
+     "id": "the-intent-behind-every-chapter",
+     "text": "The intent behind every chapter",
+     "level": 2
+    },
+    {
+     "id": "your-thinking-notebook",
+     "text": "Your Thinking Notebook",
+     "level": 2
+    },
+    {
+     "id": "the-chapter-loop-what-to-do-every-session",
+     "text": "The chapter loop: what to do every session",
+     "level": 2
+    },
+    {
+     "id": "the-8-week-plan",
+     "text": "The 8-week plan",
+     "level": 2
+    },
+    {
+     "id": "the-four-capstones",
+     "text": "The four capstones",
+     "level": 2
+    },
+    {
+     "id": "using-ai-while-you-work-through-this-book",
+     "text": "Using AI while you work through this book",
+     "level": 2
+    },
+    {
+     "id": "doing-it-with-others",
+     "text": "Doing it with others",
+     "level": 2
+    },
+    {
+     "id": "when-you-fall-off-the-plan",
+     "text": "When you fall off the plan",
+     "level": 2
+    },
+    {
+     "id": "your-progress-tracker",
+     "text": "Your progress tracker",
+     "level": 2
+    },
+    {
+     "id": "how-you-will-know-you-got-it",
+     "text": "How you will know you got it",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch01-the-new-division-of-labour",
+   "order": 2,
+   "kind": "chapter",
+   "num": 1,
+   "label": "Chapter 1",
+   "title": "The New Division of Labour",
+   "fullTitle": "Chapter 1 - The New Division of Labour",
+   "words": 4453,
+   "minutes": 19,
+   "part": "Part I · Why thinking matters more now",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "the-machine-got-good-fast",
+     "text": "The machine got good, fast",
+     "level": 2
+    },
+    {
+     "id": "what-ai-is-great-at-and-what-it-is-bad-at",
+     "text": "What AI is great at, and what it is bad at",
+     "level": 2
+    },
+    {
+     "id": "the-jagged-frontier",
+     "text": "The jagged frontier",
+     "level": 2
+    },
+    {
+     "id": "centaurs-and-cyborgs",
+     "text": "Centaurs and cyborgs",
+     "level": 2
+    },
+    {
+     "id": "what-stays-human",
+     "text": "What stays human",
+     "level": 2
+    },
+    {
+     "id": "the-leverage-equation",
+     "text": "The leverage equation",
+     "level": 2
+    },
+    {
+     "id": "busywork-vs-brainwork",
+     "text": "Busywork vs brainwork",
+     "level": 2
+    },
+    {
+     "id": "putting-it-together-mayas-bug",
+     "text": "Putting it together: Maya's bug",
+     "level": 2
+    },
+    {
+     "id": "a-map-for-the-rest-of-the-book",
+     "text": "A map for the rest of the book",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch02-your-brain-on-autopilot",
+   "order": 3,
+   "kind": "chapter",
+   "num": 2,
+   "label": "Chapter 2",
+   "title": "Your Brain on Autopilot",
+   "fullTitle": "Chapter 2 - Your Brain on Autopilot",
+   "words": 4164,
+   "minutes": 18,
+   "part": "Part I · Why thinking matters more now",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "this-panic-is-very-old",
+     "text": "This panic is very old",
+     "level": 2
+    },
+    {
+     "id": "cognitive-offloading-the-good-kind",
+     "text": "Cognitive offloading: the good kind",
+     "level": 2
+    },
+    {
+     "id": "autopilot-when-helping-turns-into-hiding",
+     "text": "Autopilot: when helping turns into hiding",
+     "level": 2
+    },
+    {
+     "id": "what-the-ai-specific-research-says",
+     "text": "What the AI-specific research says",
+     "level": 2
+    },
+    {
+     "id": "why-struggle-builds-skill",
+     "text": "Why struggle builds skill",
+     "level": 2
+    },
+    {
+     "id": "the-rule-offload-the-busywork-never-the-thinking-you-want-to",
+     "text": "The rule: offload the busywork, never the thinking you want to own",
+     "level": 2
+    },
+    {
+     "id": "the-struggle-budget",
+     "text": "The struggle budget",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch03-how-learning-actually-works",
+   "order": 4,
+   "kind": "chapter",
+   "num": 3,
+   "label": "Chapter 3",
+   "title": "How Learning Actually Works",
+   "fullTitle": "Chapter 3 - How Learning Actually Works",
+   "words": 4427,
+   "minutes": 19,
+   "part": "Part I · Why thinking matters more now",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "the-workbench-and-the-warehouse",
+     "text": "The workbench and the warehouse",
+     "level": 2
+    },
+    {
+     "id": "why-you-forget-and-what-fixes-it",
+     "text": "Why you forget (and what fixes it)",
+     "level": 2
+    },
+    {
+     "id": "the-big-three-retrieval-spacing-interleaving",
+     "text": "The big three: retrieval, spacing, interleaving",
+     "level": 2
+    },
+    {
+     "id": "make-it-stick-meaning-pictures-explanations",
+     "text": "Make it stick: meaning, pictures, explanations",
+     "level": 2
+    },
+    {
+     "id": "ai-as-tutor-not-answer-machine",
+     "text": "AI as tutor, not answer machine",
+     "level": 2
+    },
+    {
+     "id": "the-spark-loop-learn-any-skill-fast",
+     "text": "The SPARK loop: learn any skill fast",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch04-framing-the-problem",
+   "order": 5,
+   "kind": "chapter",
+   "num": 4,
+   "label": "Chapter 4",
+   "title": "Framing the Problem",
+   "fullTitle": "Chapter 4 - Framing the Problem",
+   "words": 4563,
+   "minutes": 20,
+   "part": "Part II · The thinking toolkit",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "solution-jumping-the-default-bug-in-every-brain",
+     "text": "Solution-jumping: the default bug in every brain",
+     "level": 2
+    },
+    {
+     "id": "the-framing-funnel",
+     "text": "The Framing Funnel",
+     "level": 2
+    },
+    {
+     "id": "dig-get-under-the-symptom",
+     "text": "Dig: get under the symptom",
+     "level": 2
+    },
+    {
+     "id": "reframe-change-the-problem-not-just-the-solution",
+     "text": "Reframe: change the problem, not just the solution",
+     "level": 2
+    },
+    {
+     "id": "test-the-frame",
+     "text": "Test the frame",
+     "level": 2
+    },
+    {
+     "id": "brief-write-it-down-then-open-ai",
+     "text": "Brief: write it down, then open AI",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch05-mental-models",
+   "order": 6,
+   "kind": "chapter",
+   "num": 5,
+   "label": "Chapter 5",
+   "title": "Mental Models",
+   "fullTitle": "Chapter 5 - Mental Models",
+   "words": 4222,
+   "minutes": 18,
+   "part": "Part II · The thinking toolkit",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "why-a-latticework",
+     "text": "Why a latticework",
+     "level": 2
+    },
+    {
+     "id": "the-starter-ten",
+     "text": "The starter ten",
+     "level": 2
+    },
+    {
+     "id": "see-clearly",
+     "text": "See clearly",
+     "level": 2
+    },
+    {
+     "id": "choose-well",
+     "text": "Choose well",
+     "level": 2
+    },
+    {
+     "id": "act-smart",
+     "text": "Act smart",
+     "level": 2
+    },
+    {
+     "id": "make-them-yours-model-cards",
+     "text": "Make them yours: model cards",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch06-thinking-in-bets",
+   "order": 7,
+   "kind": "chapter",
+   "num": 6,
+   "label": "Chapter 6",
+   "title": "Thinking in Bets",
+   "fullTitle": "Chapter 6 - Thinking in Bets",
+   "words": 4518,
+   "minutes": 20,
+   "part": "Part II · The thinking toolkit",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "life-is-poker-not-chess",
+     "text": "Life is poker, not chess",
+     "level": 2
+    },
+    {
+     "id": "words-are-fuzzy-numbers-are-honest",
+     "text": "Words are fuzzy; numbers are honest",
+     "level": 2
+    },
+    {
+     "id": "start-outside-base-rates",
+     "text": "Start outside: base rates",
+     "level": 2
+    },
+    {
+     "id": "count-people-not-percentages",
+     "text": "Count people, not percentages",
+     "level": 2
+    },
+    {
+     "id": "updating-bayes-in-plain-words",
+     "text": "Updating: Bayes in plain words",
+     "level": 2
+    },
+    {
+     "id": "expected-value-odds-times-payoff",
+     "text": "Expected value: odds times payoff",
+     "level": 2
+    },
+    {
+     "id": "calibration-are-your-70s-right-70-of-the-time",
+     "text": "Calibration: are your 70%s right 70% of the time?",
+     "level": 2
+    },
+    {
+     "id": "the-bet-card",
+     "text": "The Bet Card",
+     "level": 2
+    },
+    {
+     "id": "where-this-goes-next",
+     "text": "Where this goes next",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch07-systems-thinking",
+   "order": 8,
+   "kind": "chapter",
+   "num": 7,
+   "label": "Chapter 7",
+   "title": "Systems Thinking",
+   "fullTitle": "Chapter 7 - Systems Thinking",
+   "words": 4247,
+   "minutes": 18,
+   "part": "Part II · The thinking toolkit",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "events-are-the-tip-of-the-iceberg",
+     "text": "Events are the tip of the iceberg",
+     "level": 2
+    },
+    {
+     "id": "stocks-and-flows-think-in-bathtubs",
+     "text": "Stocks and flows: think in bathtubs",
+     "level": 2
+    },
+    {
+     "id": "feedback-loops-r-and-b",
+     "text": "Feedback loops: R and B",
+     "level": 2
+    },
+    {
+     "id": "delays-why-systems-overshoot",
+     "text": "Delays: why systems overshoot",
+     "level": 2
+    },
+    {
+     "id": "two-traps-you-will-meet-at-work",
+     "text": "Two traps you will meet at work",
+     "level": 2
+    },
+    {
+     "id": "incentives-and-goodharts-law",
+     "text": "Incentives and Goodhart's law",
+     "level": 2
+    },
+    {
+     "id": "leverage-points-where-to-push",
+     "text": "Leverage points: where to push",
+     "level": 2
+    },
+    {
+     "id": "the-systems-sketch",
+     "text": "The Systems Sketch",
+     "level": 2
+    },
+    {
+     "id": "where-this-goes-next",
+     "text": "Where this goes next",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch08-making-decisions",
+   "order": 9,
+   "kind": "chapter",
+   "num": 8,
+   "label": "Chapter 8",
+   "title": "Making Decisions",
+   "fullTitle": "Chapter 8 - Making Decisions",
+   "words": 4560,
+   "minutes": 20,
+   "part": "Part II · The thinking toolkit",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "good-decision-bad-outcome",
+     "text": "Good decision, bad outcome",
+     "level": 2
+    },
+    {
+     "id": "sort-first-doors-and-stakes",
+     "text": "Sort first: doors and stakes",
+     "level": 2
+    },
+    {
+     "id": "stress-test-the-pre-mortem",
+     "text": "Stress-test: the pre-mortem",
+     "level": 2
+    },
+    {
+     "id": "time-travel-101010-and-regret",
+     "text": "Time travel: 10/10/10 and regret",
+     "level": 2
+    },
+    {
+     "id": "a-job-offer-walk-through",
+     "text": "A job-offer walk-through",
+     "level": 2
+    },
+    {
+     "id": "five-biases-to-check",
+     "text": "Five biases to check",
+     "level": 2
+    },
+    {
+     "id": "learn-from-every-decision-the-decision-journal",
+     "text": "Learn from every decision: the decision journal",
+     "level": 2
+    },
+    {
+     "id": "deciding-as-a-team",
+     "text": "Deciding as a team",
+     "level": 2
+    },
+    {
+     "id": "where-this-goes-next",
+     "text": "Where this goes next",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch09-creative-thinking",
+   "order": 10,
+   "kind": "chapter",
+   "num": 9,
+   "label": "Chapter 9",
+   "title": "Creative Thinking",
+   "fullTitle": "Chapter 9 - Creative Thinking",
+   "words": 4141,
+   "minutes": 18,
+   "part": "Part II · The thinking toolkit",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "what-counts-as-creative",
+     "text": "What counts as creative",
+     "level": 2
+    },
+    {
+     "id": "two-modes-go-wide-then-go-narrow",
+     "text": "Two modes: go wide, then go narrow",
+     "level": 2
+    },
+    {
+     "id": "quantity-breeds-quality",
+     "text": "Quantity breeds quality",
+     "level": 2
+    },
+    {
+     "id": "constraints-are-fuel",
+     "text": "Constraints are fuel",
+     "level": 2
+    },
+    {
+     "id": "combining-creativity-is-connecting-things",
+     "text": "Combining: creativity is connecting things",
+     "level": 2
+    },
+    {
+     "id": "incubation-step-away-on-purpose",
+     "text": "Incubation: step away on purpose",
+     "level": 2
+    },
+    {
+     "id": "ai-goes-wide-you-choose",
+     "text": "AI goes wide, you choose",
+     "level": 2
+    },
+    {
+     "id": "where-this-goes-next",
+     "text": "Where this goes next",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch10-the-collaboration-playbook",
+   "order": 11,
+   "kind": "chapter",
+   "num": 10,
+   "label": "Chapter 10",
+   "title": "The Collaboration Playbook",
+   "fullTitle": "Chapter 10 - The Collaboration Playbook",
+   "words": 4375,
+   "minutes": 19,
+   "part": "Part III · Thinking with AI",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "faster-or-does-it-just-feel-faster",
+     "text": "Faster, or does it just feel faster?",
+     "level": 2
+    },
+    {
+     "id": "the-delegation-ladder",
+     "text": "The delegation ladder",
+     "level": 2
+    },
+    {
+     "id": "prompting-is-specification",
+     "text": "Prompting is specification",
+     "level": 2
+    },
+    {
+     "id": "context-engineering-the-right-material-not-all-of-it",
+     "text": "Context engineering: the right material, not all of it",
+     "level": 2
+    },
+    {
+     "id": "iterate-with-critique-not-arguments",
+     "text": "Iterate with critique, not arguments",
+     "level": 2
+    },
+    {
+     "id": "agents-give-them-a-leash",
+     "text": "Agents: give them a leash",
+     "level": 2
+    },
+    {
+     "id": "a-cheat-sheet-for-common-jobs",
+     "text": "A cheat sheet for common jobs",
+     "level": 2
+    },
+    {
+     "id": "a-day-with-the-playbook",
+     "text": "A day with the playbook",
+     "level": 2
+    },
+    {
+     "id": "where-this-goes-next",
+     "text": "Where this goes next",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch11-trust-but-verify",
+   "order": 12,
+   "kind": "chapter",
+   "num": 11,
+   "label": "Chapter 11",
+   "title": "Trust, but verify",
+   "fullTitle": "Chapter 11 - Trust, but verify",
+   "words": 4638,
+   "minutes": 20,
+   "part": "Part III · Thinking with AI",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "why-fluent-is-not-the-same-as-true",
+     "text": "Why fluent is not the same as true",
+     "level": 2
+    },
+    {
+     "id": "sycophancy-the-yes-machine-problem",
+     "text": "Sycophancy: the yes-machine problem",
+     "level": 2
+    },
+    {
+     "id": "where-errors-hide-specifics-are-suspects",
+     "text": "Where errors hide: specifics are suspects",
+     "level": 2
+    },
+    {
+     "id": "read-like-a-fact-checker-lateral-reading",
+     "text": "Read like a fact-checker: lateral reading",
+     "level": 2
+    },
+    {
+     "id": "the-verification-ladder",
+     "text": "The Verification Ladder",
+     "level": 2
+    },
+    {
+     "id": "red-team-your-own-ai-output",
+     "text": "Red-team your own AI output",
+     "level": 2
+    },
+    {
+     "id": "a-day-of-checking-four-scenarios",
+     "text": "A day of checking: four scenarios",
+     "level": 2
+    },
+    {
+     "id": "when-to-never-trust-it-alone",
+     "text": "When to never trust it alone",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch12-building-with-ai",
+   "order": 13,
+   "kind": "chapter",
+   "num": 12,
+   "label": "Chapter 12",
+   "title": "Building with AI",
+   "fullTitle": "Chapter 12 - Building with AI",
+   "words": 4432,
+   "minutes": 19,
+   "part": "Part III · Thinking with AI",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "what-the-evidence-says",
+     "text": "What the evidence says",
+     "level": 2
+    },
+    {
+     "id": "the-builders-loop",
+     "text": "The Builder's Loop",
+     "level": 2
+    },
+    {
+     "id": "read-ai-code-like-a-reviewer",
+     "text": "Read AI code like a reviewer",
+     "level": 2
+    },
+    {
+     "id": "debugging-with-ai-without-losing-the-skill",
+     "text": "Debugging with AI without losing the skill",
+     "level": 2
+    },
+    {
+     "id": "for-pms-discovery-synthesis-writing",
+     "text": "For PMs: discovery, synthesis, writing",
+     "level": 2
+    },
+    {
+     "id": "guard-your-craft-drive-manual-days",
+     "text": "Guard your craft: drive-manual days",
+     "level": 2
+    },
+    {
+     "id": "build-a-portfolio-of-proof",
+     "text": "Build a portfolio of proof",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch13-deep-focus",
+   "order": 14,
+   "kind": "chapter",
+   "num": 13,
+   "label": "Chapter 13",
+   "title": "Deep focus in a distracted world",
+   "fullTitle": "Chapter 13 - Deep focus in a distracted world",
+   "words": 3887,
+   "minutes": 17,
+   "part": "Part IV · The long game",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "the-hidden-cost-of-a-switch",
+     "text": "The hidden cost of a switch",
+     "level": 2
+    },
+    {
+     "id": "design-beats-willpower-the-focus-stack",
+     "text": "Design beats willpower: the Focus Stack",
+     "level": 2
+    },
+    {
+     "id": "ai-and-focus-the-newest-rabbit-hole",
+     "text": "AI and focus: the newest rabbit hole",
+     "level": 2
+    },
+    {
+     "id": "designing-a-deep-work-day",
+     "text": "Designing a deep-work day",
+     "level": 2
+    },
+    {
+     "id": "energy-sleep-and-movement-are-part-of-the-job",
+     "text": "Energy: sleep and movement are part of the job",
+     "level": 2
+    },
+    {
+     "id": "boredom-is-a-feature",
+     "text": "Boredom is a feature",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch14-taste-judgment-and-voice",
+   "order": 15,
+   "kind": "chapter",
+   "num": 14,
+   "label": "Chapter 14",
+   "title": "Taste, judgment and voice",
+   "fullTitle": "Chapter 14 - Taste, judgment and voice",
+   "words": 4126,
+   "minutes": 18,
+   "part": "Part IV · The long game",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "why-taste-is-the-new-bottleneck",
+     "text": "Why taste is the new bottleneck",
+     "level": 2
+    },
+    {
+     "id": "the-gap-and-how-to-close-it",
+     "text": "The gap, and how to close it",
+     "level": 2
+    },
+    {
+     "id": "the-taste-loop",
+     "text": "The Taste Loop",
+     "level": 2
+    },
+    {
+     "id": "judgment-when-to-trust-your-gut",
+     "text": "Judgment: when to trust your gut",
+     "level": 2
+    },
+    {
+     "id": "writing-is-thinking",
+     "text": "Writing is thinking",
+     "level": 2
+    },
+    {
+     "id": "having-opinions-worth-hearing",
+     "text": "Having opinions worth hearing",
+     "level": 2
+    },
+    {
+     "id": "voice-dont-sound-like-the-average",
+     "text": "Voice: don't sound like the average",
+     "level": 2
+    },
+    {
+     "id": "what-ai-cannot-own",
+     "text": "What AI cannot own",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "ch15-your-thinking-operating-system",
+   "order": 16,
+   "kind": "chapter",
+   "num": 15,
+   "label": "Chapter 15",
+   "title": "Your thinking operating system",
+   "fullTitle": "Chapter 15 - Your thinking operating system",
+   "words": 4563,
+   "minutes": 20,
+   "part": "Part IV · The long game",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "why-an-operating-system",
+     "text": "Why an operating system",
+     "level": 2
+    },
+    {
+     "id": "your-thinking-constitution",
+     "text": "Your thinking constitution",
+     "level": 2
+    },
+    {
+     "id": "rituals-the-daily-3-1-and-the-weekly-review",
+     "text": "Rituals: the daily 3 + 1 and the weekly review",
+     "level": 2
+    },
+    {
+     "id": "how-long-habits-take-to-form",
+     "text": "How long habits take to form",
+     "level": 2
+    },
+    {
+     "id": "compounding-why-small-reps-win",
+     "text": "Compounding: why small reps win",
+     "level": 2
+    },
+    {
+     "id": "a-second-brain-without-the-hoarding",
+     "text": "A second brain without the hoarding",
+     "level": 2
+    },
+    {
+     "id": "career-moats-in-the-ai-era",
+     "text": "Career moats in the AI era",
+     "level": 2
+    },
+    {
+     "id": "the-30-day-plan",
+     "text": "The 30-day plan",
+     "level": 2
+    },
+    {
+     "id": "keep-growing-for-decades",
+     "text": "Keep growing for decades",
+     "level": 2
+    },
+    {
+     "id": "reps",
+     "text": "Reps",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "key-ideas",
+     "text": "Key ideas",
+     "level": 2
+    },
+    {
+     "id": "go-deeper",
+     "text": "Go deeper",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "appendix-a-prompt-and-thinking-templates",
+   "order": 17,
+   "kind": "appendix",
+   "num": "A",
+   "label": "Appendix A",
+   "title": "Prompt and thinking templates",
+   "fullTitle": "Appendix A - Prompt and thinking templates",
+   "words": 2353,
+   "minutes": 10,
+   "part": null,
+   "outline": [
+    {
+     "id": "which-template-when",
+     "text": "Which template when",
+     "level": 2
+    },
+    {
+     "id": "the-anatomy-of-a-good-prompt",
+     "text": "The anatomy of a good prompt",
+     "level": 2
+    },
+    {
+     "id": "framing-templates",
+     "text": "Framing templates",
+     "level": 2
+    },
+    {
+     "id": "learning-templates",
+     "text": "Learning templates",
+     "level": 2
+    },
+    {
+     "id": "decision-templates",
+     "text": "Decision templates",
+     "level": 2
+    },
+    {
+     "id": "checking-templates",
+     "text": "Checking templates",
+     "level": 2
+    },
+    {
+     "id": "building-and-writing-templates",
+     "text": "Building and writing templates",
+     "level": 2
+    },
+    {
+     "id": "focus-and-review-templates",
+     "text": "Focus and review templates",
+     "level": 2
+    },
+    {
+     "id": "where-templates-fit-in-your-week",
+     "text": "Where templates fit in your week",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "appendix-b-mental-model-cards",
+   "order": 18,
+   "kind": "appendix",
+   "num": "B",
+   "label": "Appendix B",
+   "title": "Mental model cards",
+   "fullTitle": "Appendix B - Mental model cards",
+   "words": 1883,
+   "minutes": 8,
+   "part": null,
+   "outline": [
+    {
+     "id": "the-five-families",
+     "text": "The five families",
+     "level": 2
+    },
+    {
+     "id": "family-1-see-clearly",
+     "text": "Family 1: See clearly",
+     "level": 2
+    },
+    {
+     "id": "family-2-think-in-odds",
+     "text": "Family 2: Think in odds",
+     "level": 2
+    },
+    {
+     "id": "family-3-see-systems",
+     "text": "Family 3: See systems",
+     "level": 2
+    },
+    {
+     "id": "family-4-decide-well",
+     "text": "Family 4: Decide well",
+     "level": 2
+    },
+    {
+     "id": "family-5-find-leverage",
+     "text": "Family 5: Find leverage",
+     "level": 2
+    },
+    {
+     "id": "models-and-ai-who-does-what",
+     "text": "Models and AI: who does what",
+     "level": 2
+    },
+    {
+     "id": "make-your-own-model-card",
+     "text": "Make your own model card",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "appendix-c-the-science-behind-this-book",
+   "order": 19,
+   "kind": "appendix",
+   "num": "C",
+   "label": "Appendix C",
+   "title": "The science behind this book",
+   "fullTitle": "Appendix C - The science behind this book",
+   "words": 4791,
+   "minutes": 21,
+   "part": null,
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "your-memory-in-one-picture",
+     "text": "Your memory in one picture",
+     "level": 2
+    },
+    {
+     "id": "words-plus-pictures",
+     "text": "Words plus pictures",
+     "level": 2
+    },
+    {
+     "id": "why-every-chapter-starts-with-a-map",
+     "text": "Why every chapter starts with a map",
+     "level": 2
+    },
+    {
+     "id": "why-the-chapters-end-with-a-quiz",
+     "text": "Why the chapters end with a quiz",
+     "level": 2
+    },
+    {
+     "id": "why-we-ask-you-to-guess-first",
+     "text": "Why we ask you to guess first",
+     "level": 2
+    },
+    {
+     "id": "why-ideas-come-back",
+     "text": "Why ideas come back",
+     "level": 2
+    },
+    {
+     "id": "why-practice-is-mixed",
+     "text": "Why practice is mixed",
+     "level": 2
+    },
+    {
+     "id": "examples-analogies-and-memory-hooks",
+     "text": "Examples, analogies and memory hooks",
+     "level": 2
+    },
+    {
+     "id": "the-scoreboard-which-study-habits-work",
+     "text": "The scoreboard: which study habits work",
+     "level": 2
+    },
+    {
+     "id": "why-some-difficulty-helps",
+     "text": "Why some difficulty helps",
+     "level": 2
+    },
+    {
+     "id": "sleep-the-review-you-do-not-have-to-do",
+     "text": "Sleep: the review you do not have to do",
+     "level": 2
+    },
+    {
+     "id": "myths-this-book-avoids",
+     "text": "Myths this book avoids",
+     "level": 2
+    },
+    {
+     "id": "how-to-use-this-book-in-one-loop",
+     "text": "How to use this book, in one loop",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "sources",
+     "text": "Sources",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "appendix-d-glossary-and-reading-list",
+   "order": 20,
+   "kind": "appendix",
+   "num": "D",
+   "label": "Appendix D",
+   "title": "Glossary and reading list",
+   "fullTitle": "Appendix D - Glossary and reading list",
+   "words": 2730,
+   "minutes": 12,
+   "part": null,
+   "outline": [
+    {
+     "id": "the-terms-at-a-glance",
+     "text": "The terms at a glance",
+     "level": 2
+    },
+    {
+     "id": "glossary",
+     "text": "Glossary",
+     "level": 2
+    },
+    {
+     "id": "where-these-ideas-came-from",
+     "text": "Where these ideas came from",
+     "level": 2
+    },
+    {
+     "id": "reading-list",
+     "text": "Reading list",
+     "level": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1365 @@
+{
+ "slug": "envoy-gateway",
+ "title": "From Zero to Envoy Gateway Contributor",
+ "subtitle": "A 15-day guide to networking, Envoy, Kubernetes, Gateway API and the Envoy Gateway codebase",
+ "author": "15 days, about one hour a day",
+ "chapterLabel": "Day",
+ "theme": "envoy",
+ "parts": [
+  {
+   "label": "Part I",
+   "name": "Foundations",
+   "full": "Part I · Foundations",
+   "lo": 1,
+   "hi": 2,
+   "blurb": "How a request crosses the network, and the proxies, balancers and gateways that sit in its way."
+  },
+  {
+   "label": "Part II",
+   "name": "Envoy",
+   "full": "Part II · Envoy",
+   "lo": 3,
+   "hi": 4,
+   "blurb": "The proxy itself: listeners, filters and clusters, then the xDS APIs that configure it live."
+  },
+  {
+   "label": "Part III",
+   "name": "Kubernetes",
+   "full": "Part III · Kubernetes",
+   "lo": 5,
+   "hi": 7,
+   "blurb": "Just enough Kubernetes to read a controller: objects, networking, RBAC, CRDs and the reconcile loop."
+  },
+  {
+   "label": "Part IV",
+   "name": "Gateway API",
+   "full": "Part IV · Gateway API",
+   "lo": 8,
+   "hi": 9,
+   "blurb": "The role-oriented API that replaced Ingress, from GatewayClass to routes, policies and status."
+  },
+  {
+   "label": "Part V",
+   "name": "Envoy Gateway",
+   "full": "Part V · Envoy Gateway",
+   "lo": 10,
+   "hi": 12,
+   "blurb": "How Envoy Gateway turns Gateway API resources into Envoy configuration, and where that lives in the code."
+  },
+  {
+   "label": "Part VI",
+   "name": "Contributing",
+   "full": "Part VI · Contributing",
+   "lo": 13,
+   "hi": 15,
+   "blurb": "The developer workflow, the community's rules and a first real contribution, end to end."
+  }
+ ],
+ "words": 118830,
+ "chapters": [
+  {
+   "slug": "00-how-to-use-this-book",
+   "order": 0,
+   "kind": "front",
+   "num": null,
+   "label": "",
+   "title": "How to use this book",
+   "fullTitle": "How to use this book",
+   "words": 1937,
+   "minutes": 8,
+   "part": null,
+   "outline": [
+    {
+     "id": "the-15-day-plan",
+     "text": "The 15-day plan",
+     "level": 2
+    },
+    {
+     "id": "before-day-1-set-up-your-mac",
+     "text": "Before Day 1: set up your Mac",
+     "level": 2
+    },
+    {
+     "id": "conventions-used-in-this-book",
+     "text": "Conventions used in this book",
+     "level": 2
+    },
+    {
+     "id": "how-this-book-helps-you-remember",
+     "text": "How this book helps you remember",
+     "level": 2
+    },
+    {
+     "id": "how-the-book-is-built",
+     "text": "How the book is built",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day01-how-a-request-travels",
+   "order": 1,
+   "kind": "chapter",
+   "num": 1,
+   "label": "Day 1",
+   "title": "How a Request Travels",
+   "fullTitle": "Day 1 - How a Request Travels",
+   "words": 7840,
+   "minutes": 34,
+   "part": "Part I · Foundations",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-big-picture-layers",
+     "text": "The big picture: layers",
+     "level": 2
+    },
+    {
+     "id": "ip-addresses-where-things-live",
+     "text": "IP addresses: where things live",
+     "level": 2
+    },
+    {
+     "id": "ports-which-program-on-the-machine",
+     "text": "Ports: which program on the machine",
+     "level": 2
+    },
+    {
+     "id": "tcp-a-reliable-conversation",
+     "text": "TCP: a reliable conversation",
+     "level": 2
+    },
+    {
+     "id": "udp-postcards",
+     "text": "UDP: postcards",
+     "level": 2
+    },
+    {
+     "id": "dns-names-to-addresses",
+     "text": "DNS: names to addresses",
+     "level": 2
+    },
+    {
+     "id": "tls-privacy-and-identity",
+     "text": "TLS: privacy and identity",
+     "level": 2
+    },
+    {
+     "id": "http11-the-anatomy-of-a-request",
+     "text": "HTTP/1.1: the anatomy of a request",
+     "level": 2
+    },
+    {
+     "id": "putting-it-all-together",
+     "text": "Putting it all together",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day02-http-and-the-middlemen",
+   "order": 2,
+   "kind": "chapter",
+   "num": 2,
+   "label": "Day 2",
+   "title": "HTTP in Depth and the Middlemen",
+   "fullTitle": "Day 2 - HTTP in Depth and the Middlemen",
+   "words": 7725,
+   "minutes": 34,
+   "part": "Part I · Foundations",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "http-semantics-a-proxy-must-respect",
+     "text": "HTTP semantics a proxy must respect",
+     "level": 2
+    },
+    {
+     "id": "connections-and-protocol-versions",
+     "text": "Connections and protocol versions",
+     "level": 2
+    },
+    {
+     "id": "the-middlemen",
+     "text": "The middlemen",
+     "level": 2
+    },
+    {
+     "id": "api-gateways",
+     "text": "API gateways",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day03-envoy-architecture",
+   "order": 3,
+   "kind": "chapter",
+   "num": 3,
+   "label": "Day 3",
+   "title": "Envoy Architecture",
+   "fullTitle": "Day 3 - Envoy Architecture",
+   "words": 8000,
+   "minutes": 35,
+   "part": "Part II · Envoy",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "what-envoy-is-and-why-it-exists",
+     "text": "What Envoy is, and why it exists",
+     "level": 2
+    },
+    {
+     "id": "the-process-and-threading-model",
+     "text": "The process and threading model",
+     "level": 2
+    },
+    {
+     "id": "the-request-path",
+     "text": "The request path",
+     "level": 2
+    },
+    {
+     "id": "static-configuration",
+     "text": "Static configuration",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day04-dynamic-envoy-xds",
+   "order": 4,
+   "kind": "chapter",
+   "num": 4,
+   "label": "Day 4",
+   "title": "Dynamic Envoy: xDS and Traffic Features",
+   "fullTitle": "Day 4 - Dynamic Envoy: xDS and Traffic Features",
+   "words": 7658,
+   "minutes": 33,
+   "part": "Part II · Envoy",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-envoy-needs-dynamic-configuration",
+     "text": "Why Envoy needs dynamic configuration",
+     "level": 2
+    },
+    {
+     "id": "the-xds-family",
+     "text": "The xDS family",
+     "level": 2
+    },
+    {
+     "id": "the-xds-conversation-versions-nonces-ack-and-nack",
+     "text": "The xDS conversation: versions, nonces, ACK and NACK",
+     "level": 2
+    },
+    {
+     "id": "the-admin-interface-seeing-what-envoy-runs",
+     "text": "The admin interface: seeing what Envoy runs",
+     "level": 2
+    },
+    {
+     "id": "traffic-management-features",
+     "text": "Traffic-management features",
+     "level": 2
+    },
+    {
+     "id": "where-envoy-gateway-configures-each-feature",
+     "text": "Where Envoy Gateway configures each feature",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day05-kubernetes-basics",
+   "order": 5,
+   "kind": "chapter",
+   "num": 5,
+   "label": "Day 5",
+   "title": "Containers and Kubernetes Basics",
+   "fullTitle": "Day 5 - Containers and Kubernetes Basics",
+   "words": 7141,
+   "minutes": 31,
+   "part": "Part III · Kubernetes",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "containers-shipping-software-in-a-box",
+     "text": "Containers: shipping software in a box",
+     "level": 2
+    },
+    {
+     "id": "why-kubernetes",
+     "text": "Why Kubernetes?",
+     "level": 2
+    },
+    {
+     "id": "the-cluster-control-plane-and-nodes",
+     "text": "The cluster: control plane and nodes",
+     "level": 2
+    },
+    {
+     "id": "desired-state-vs-actual-state",
+     "text": "Desired state vs actual state",
+     "level": 2
+    },
+    {
+     "id": "the-core-objects",
+     "text": "The core objects",
+     "level": 2
+    },
+    {
+     "id": "what-happens-when-you-run-kubectl-apply",
+     "text": "What happens when you run kubectl apply",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day06-kubernetes-networking-rbac",
+   "order": 6,
+   "kind": "chapter",
+   "num": 6,
+   "label": "Day 6",
+   "title": "Kubernetes Networking and RBAC",
+   "fullTitle": "Day 6 - Kubernetes Networking and RBAC",
+   "words": 8290,
+   "minutes": 36,
+   "part": "Part III · Kubernetes",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-kubernetes-network-model",
+     "text": "The Kubernetes network model",
+     "level": 2
+    },
+    {
+     "id": "services-in-depth",
+     "text": "Services in depth",
+     "level": 2
+    },
+    {
+     "id": "ingress-http-routing-version-one",
+     "text": "Ingress: HTTP routing, version one",
+     "level": 2
+    },
+    {
+     "id": "identity-and-permissions-serviceaccounts-and-rbac",
+     "text": "Identity and permissions: ServiceAccounts and RBAC",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day07-extending-kubernetes",
+   "order": 7,
+   "kind": "chapter",
+   "num": 7,
+   "label": "Day 7",
+   "title": "Extending Kubernetes: CRDs and Controllers",
+   "fullTitle": "Day 7 - Extending Kubernetes: CRDs and Controllers",
+   "words": 7980,
+   "minutes": 35,
+   "part": "Part III · Kubernetes",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-api-server-is-a-database-with-rules",
+     "text": "The API server is a database with rules",
+     "level": 2
+    },
+    {
+     "id": "custom-resources-and-crds",
+     "text": "Custom resources and CRDs",
+     "level": 2
+    },
+    {
+     "id": "controllers-the-reconcile-loop",
+     "text": "Controllers: the reconcile loop",
+     "level": 2
+    },
+    {
+     "id": "status-conditions-and-observedgeneration",
+     "text": "Status, conditions and observedGeneration",
+     "level": 2
+    },
+    {
+     "id": "finalizers-and-owner-references",
+     "text": "Finalizers and owner references",
+     "level": 2
+    },
+    {
+     "id": "the-operator-pattern",
+     "text": "The operator pattern",
+     "level": 2
+    },
+    {
+     "id": "reading-envoy-gateways-reconciler",
+     "text": "Reading Envoy Gateway's reconciler",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day08-gateway-api-core-model",
+   "order": 8,
+   "kind": "chapter",
+   "num": 8,
+   "label": "Day 8",
+   "title": "Gateway API: the Core Model",
+   "fullTitle": "Day 8 - Gateway API: the Core Model",
+   "words": 7607,
+   "minutes": 33,
+   "part": "Part IV · Gateway API",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-gateway-api-exists",
+     "text": "Why Gateway API exists",
+     "level": 2
+    },
+    {
+     "id": "roles-and-personas",
+     "text": "Roles and personas",
+     "level": 2
+    },
+    {
+     "id": "gatewayclass",
+     "text": "GatewayClass",
+     "level": 2
+    },
+    {
+     "id": "gateway",
+     "text": "Gateway",
+     "level": 2
+    },
+    {
+     "id": "httproute",
+     "text": "HTTPRoute",
+     "level": 2
+    },
+    {
+     "id": "route-attachment-a-two-way-handshake",
+     "text": "Route attachment: a two-way handshake",
+     "level": 2
+    },
+    {
+     "id": "referencegrant-and-cross-namespace-safety",
+     "text": "ReferenceGrant and cross-namespace safety",
+     "level": 2
+    },
+    {
+     "id": "status-how-the-controller-talks-back",
+     "text": "Status: how the controller talks back",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day09-gateway-api-in-depth",
+   "order": 9,
+   "kind": "chapter",
+   "num": 9,
+   "label": "Day 9",
+   "title": "Gateway API in Depth",
+   "fullTitle": "Day 9 - Gateway API in Depth",
+   "words": 7759,
+   "minutes": 34,
+   "part": "Part IV · Gateway API",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "match-precedence-which-rule-wins",
+     "text": "Match precedence: which rule wins?",
+     "level": 2
+    },
+    {
+     "id": "traffic-splitting-with-weights",
+     "text": "Traffic splitting with weights",
+     "level": 2
+    },
+    {
+     "id": "http-filters",
+     "text": "HTTP filters",
+     "level": 2
+    },
+    {
+     "id": "the-other-route-kinds",
+     "text": "The other Route kinds",
+     "level": 2
+    },
+    {
+     "id": "backendtlspolicy-tls-from-gateway-to-backend",
+     "text": "BackendTLSPolicy: TLS from gateway to backend",
+     "level": 2
+    },
+    {
+     "id": "policy-attachment-gep-713",
+     "text": "Policy attachment (GEP-713)",
+     "level": 2
+    },
+    {
+     "id": "how-the-spec-evolves",
+     "text": "How the spec evolves",
+     "level": 2
+    },
+    {
+     "id": "conformance",
+     "text": "Conformance",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day10-envoy-gateway-overview",
+   "order": 10,
+   "kind": "chapter",
+   "num": 10,
+   "label": "Day 10",
+   "title": "Envoy Gateway: overview and first install",
+   "fullTitle": "Day 10 - Envoy Gateway: overview and first install",
+   "words": 7422,
+   "minutes": 32,
+   "part": "Part V · Envoy Gateway",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-envoy-gateway-exists",
+     "text": "Why Envoy Gateway exists",
+     "level": 2
+    },
+    {
+     "id": "the-big-picture-control-plane-and-data-plane",
+     "text": "The big picture: control plane and data plane",
+     "level": 2
+    },
+    {
+     "id": "the-components-one-by-one",
+     "text": "The components, one by one",
+     "level": 2
+    },
+    {
+     "id": "two-kinds-of-configuration-envoygateway-vs-envoyproxy",
+     "text": "Two kinds of configuration: EnvoyGateway vs EnvoyProxy",
+     "level": 2
+    },
+    {
+     "id": "one-httproute-from-apply-to-traffic",
+     "text": "One HTTPRoute, from apply to traffic",
+     "level": 2
+    },
+    {
+     "id": "egctl-the-projects-cli",
+     "text": "egctl: the project's CLI",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day11-envoy-gateway-extension-apis",
+   "order": 11,
+   "kind": "chapter",
+   "num": 11,
+   "label": "Day 11",
+   "title": "Envoy Gateway extension APIs",
+   "fullTitle": "Day 11 - Envoy Gateway extension APIs",
+   "words": 8220,
+   "minutes": 36,
+   "part": "Part V · Envoy Gateway",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-extension-apis-exist",
+     "text": "Why extension APIs exist",
+     "level": 2
+    },
+    {
+     "id": "how-policies-attach",
+     "text": "How policies attach",
+     "level": 2
+    },
+    {
+     "id": "the-eight-apis-in-more-detail",
+     "text": "The eight APIs in more detail",
+     "level": 2
+    },
+    {
+     "id": "from-policy-to-envoy-config",
+     "text": "From policy to Envoy config",
+     "level": 2
+    },
+    {
+     "id": "precedence-and-merging",
+     "text": "Precedence and merging",
+     "level": 2
+    },
+    {
+     "id": "how-status-reports-problems",
+     "text": "How status reports problems",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day12-codebase-tour",
+   "order": 12,
+   "kind": "chapter",
+   "num": 12,
+   "label": "Day 12",
+   "title": "Codebase tour: following one HTTPRoute through the code",
+   "fullTitle": "Day 12 - Codebase tour: following one HTTPRoute through the code",
+   "words": 7606,
+   "minutes": 33,
+   "part": "Part V · Envoy Gateway",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "repository-layout",
+     "text": "Repository layout",
+     "level": 2
+    },
+    {
+     "id": "startup-from-main-to-runners",
+     "text": "Startup: from main to runners",
+     "level": 2
+    },
+    {
+     "id": "following-one-httproute",
+     "text": "Following one HTTPRoute",
+     "level": 2
+    },
+    {
+     "id": "golden-file-tests",
+     "text": "Golden-file tests",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day13-developer-workflow",
+   "order": 13,
+   "kind": "chapter",
+   "num": 13,
+   "label": "Day 13",
+   "title": "The developer workflow: build, test, regenerate, run",
+   "fullTitle": "Day 13 - The developer workflow: build, test, regenerate, run",
+   "words": 8060,
+   "minutes": 35,
+   "part": "Part VI · Contributing",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "your-workstation",
+     "text": "Your workstation",
+     "level": 2
+    },
+    {
+     "id": "go-essentials-you-will-meet-in-this-repo",
+     "text": "Go essentials you will meet in this repo",
+     "level": 2
+    },
+    {
+     "id": "the-make-targets-you-will-use",
+     "text": "The make targets you will use",
+     "level": 2
+    },
+    {
+     "id": "golden-files-in-depth",
+     "text": "Golden files in depth",
+     "level": 2
+    },
+    {
+     "id": "running-envoy-gateway-from-your-branch-in-kind",
+     "text": "Running Envoy Gateway from your branch in kind",
+     "level": 2
+    },
+    {
+     "id": "egctl-x-translate-the-translator-without-a-cluster",
+     "text": "egctl x translate: the translator without a cluster",
+     "level": 2
+    },
+    {
+     "id": "cel-validation-tests",
+     "text": "CEL validation tests",
+     "level": 2
+    },
+    {
+     "id": "debugging-techniques",
+     "text": "Debugging techniques",
+     "level": 2
+    },
+    {
+     "id": "what-ci-runs-on-your-pull-request",
+     "text": "What CI runs on your pull request",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day14-contributing",
+   "order": 14,
+   "kind": "chapter",
+   "num": 14,
+   "label": "Day 14",
+   "title": "Contributing to Envoy Gateway and Gateway API",
+   "fullTitle": "Day 14 - Contributing to Envoy Gateway and Gateway API",
+   "words": 7165,
+   "minutes": 31,
+   "part": "Part VI · Contributing",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "two-projects-two-cultures",
+     "text": "Two projects, two cultures",
+     "level": 2
+    },
+    {
+     "id": "the-envoy-gateway-community",
+     "text": "The Envoy Gateway community",
+     "level": 2
+    },
+    {
+     "id": "the-rules-in-contributingmd",
+     "text": "The rules in CONTRIBUTING.md",
+     "level": 2
+    },
+    {
+     "id": "api-changes-the-highest-bar",
+     "text": "API changes: the highest bar",
+     "level": 2
+    },
+    {
+     "id": "status-and-conditions-gep-1364-in-five-minutes",
+     "text": "Status and conditions: GEP-1364 in five minutes",
+     "level": 2
+    },
+    {
+     "id": "what-reviewers-check",
+     "text": "What reviewers check",
+     "level": 2
+    },
+    {
+     "id": "ai-policies-read-both",
+     "text": "AI policies: read both",
+     "level": 2
+    },
+    {
+     "id": "etiquette-that-gets-prs-merged",
+     "text": "Etiquette that gets PRs merged",
+     "level": 2
+    },
+    {
+     "id": "picking-and-claiming-an-issue",
+     "text": "Picking and claiming an issue",
+     "level": 2
+    },
+    {
+     "id": "writing-a-good-bug-report",
+     "text": "Writing a good bug report",
+     "level": 2
+    },
+    {
+     "id": "contributing-to-gateway-api",
+     "text": "Contributing to Gateway API",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day15-capstone",
+   "order": 15,
+   "kind": "chapter",
+   "num": 15,
+   "label": "Day 15",
+   "title": "Capstone: one real PR end to end, and the road ahead",
+   "fullTitle": "Day 15 - Capstone: one real PR end to end, and the road ahead",
+   "words": 8420,
+   "minutes": 37,
+   "part": "Part VI · Contributing",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-pr-we-will-study",
+     "text": "The PR we will study",
+     "level": 2
+    },
+    {
+     "id": "act-1-the-bug-report",
+     "text": "Act 1: the bug report",
+     "level": 2
+    },
+    {
+     "id": "act-2-following-the-code-path",
+     "text": "Act 2: following the code path",
+     "level": 2
+    },
+    {
+     "id": "act-3-the-fix",
+     "text": "Act 3: the fix",
+     "level": 2
+    },
+    {
+     "id": "act-4-the-tests",
+     "text": "Act 4: the tests",
+     "level": 2
+    },
+    {
+     "id": "act-5-the-release-note",
+     "text": "Act 5: the release note",
+     "level": 2
+    },
+    {
+     "id": "act-6-the-pr-description-and-checklist",
+     "text": "Act 6: the PR description and checklist",
+     "level": 2
+    },
+    {
+     "id": "act-7-ci-and-review",
+     "text": "Act 7: CI and review",
+     "level": 2
+    },
+    {
+     "id": "what-to-take-from-it",
+     "text": "What to take from it",
+     "level": 2
+    },
+    {
+     "id": "your-contribution-checklist",
+     "text": "Your contribution checklist",
+     "level": 2
+    },
+    {
+     "id": "a-30-day-plan-after-the-book",
+     "text": "A 30-day plan after the book",
+     "level": 2
+    },
+    {
+     "id": "growing-toward-reviewer-and-maintainer",
+     "text": "Growing toward reviewer and maintainer",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    },
+    {
+     "id": "appendix-a---glossary",
+     "text": "Appendix A – Glossary",
+     "level": 2
+    },
+    {
+     "id": "appendix-b---cheat-sheets",
+     "text": "Appendix B – Cheat sheets",
+     "level": 2
+    }
+   ]
+  }
+ ]
+}
