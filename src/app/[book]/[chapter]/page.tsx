@@ -9,6 +9,7 @@ import { BookProvider } from "@/components/reader/book-context";
 import { ReaderTracker } from "@/components/reader/reader-tracker";
 import { ChapterNav } from "@/components/book-progress";
 import { MobileChapters } from "@/components/reader/mobile-chapters";
+import { ReaderSidebar, SidebarToggle } from "@/components/reader/reader-sidebar";
 import { MarkDone } from "@/components/reader/mark-done";
 import { getBook, getChapter } from "@/lib/content";
 import { SHELF, chapterName, shelfEntry } from "@/lib/books";
@@ -52,6 +53,7 @@ export default async function ChapterPage({ params }: PageProps<"/[book]/[chapte
     <BookProvider slug={slug}>
       <div data-hue={entry.hue}>
         <SiteHeader wide>
+          <SidebarToggle />
           <Link href={`/${slug}/`} className="hidden shrink-0 text-sk-muted hover:text-sk-ink md:inline">
             / {entry.short}
           </Link>
@@ -59,15 +61,12 @@ export default async function ChapterPage({ params }: PageProps<"/[book]/[chapte
           <MobileChapters book={slug} bookTitle={book.title} chapters={book.chapters} current={chSlug} hue={entry.hue} />
         </SiteHeader>
 
-        <div className="mx-auto grid max-w-[90rem] grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_15rem]">
-          <aside data-scroll className="rail sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto py-8 pr-2 lg:block">
-            <Link href={`/${slug}/`} className="block rounded-[6px] px-2 text-sm font-semibold hover:text-sk-accent-text">
-              {book.title}
-            </Link>
+        <div className="reader-grid mx-auto max-w-[90rem] px-4 sm:px-6">
+          <ReaderSidebar bookHref={`/${slug}/`} bookTitle={book.title}>
             <ChapterNav book={slug} chapters={book.chapters} current={chSlug} />
-          </aside>
+          </ReaderSidebar>
 
-          <main id="content" className="min-w-0 py-12 sm:py-16">
+          <main id="content" className="min-w-0 py-12 sm:py-16 lg:px-12">
             <header className="mx-auto max-w-[40rem]">
               {chapter.part && <p className="eyebrow">{chapter.part}</p>}
               {chapter.label && <p className="mt-4 text-sm font-semibold text-sk-accent-text">{chapter.label}</p>}

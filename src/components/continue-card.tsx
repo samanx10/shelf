@@ -5,7 +5,6 @@ import { Button } from "@/components/skins/button-depth";
 import { Progress } from "@/components/skins/progress-depth";
 import { lastAnywhere, timeAgo, useProgress } from "@/lib/progress";
 import { SHELF } from "@/lib/books";
-import { cutWords } from "@/lib/text";
 import { openPalette } from "./search/command-palette";
 
 /** Home: the first thing a returning reader sees, one button back to the exact paragraph. */
@@ -21,31 +20,27 @@ export function ContinueCard() {
     <section
       aria-label="Continue reading"
       data-hue={entry?.hue}
-      className="grid gap-6 rounded-[24px] border border-sk-border bg-sk-raised p-6 shadow-sk-raised md:grid-cols-[minmax(0,1fr)_auto] md:items-end"
+      className="flex flex-col gap-5 rounded-[20px] border border-sk-border bg-sk-raised p-5 shadow-sk-raised sm:flex-row sm:items-center sm:p-6"
     >
-      <div className="min-w-0">
-        <p className="eyebrow flex items-center gap-2">
-          <History className="size-4" aria-hidden /> Continue reading · {timeAgo(pos.at)}
+      <div className="min-w-0 flex-1">
+        <p className="flex items-center gap-1.5 text-sm text-sk-muted">
+          <History className="size-4" aria-hidden /> Where you left off, {timeAgo(pos.at)}
         </p>
-        <h2 className="mt-3 text-xl font-semibold tracking-tight text-balance">
-          <span className="text-sk-accent-text">{pos.chapterLabel || entry?.short}</span>
-          <span className="text-sk-faint"> · </span>
+        <h2 className="mt-2 text-xl font-semibold tracking-tight text-balance sm:text-2xl">
+          {pos.chapterLabel ? `${pos.chapterLabel}: ` : ""}
           {pos.chapterTitle}
         </h2>
-        <p className="mt-1 text-sm text-sk-muted">
-          {entry?.title} · {pos.section}
+        <p className="mt-1 truncate text-sm text-sk-muted">
+          {entry?.title}, {pos.section}
         </p>
-        <p className="mt-4 max-w-2xl border-l-2 border-sk-accent-border pl-3 font-serif text-base leading-relaxed text-sk-muted italic">
-          {cutWords(pos.snippet, 150)}
-        </p>
-        <Progress value={pct} label={`${pct}% through this ${entry?.unit ?? "chapter"}`} showValue={false} className="mt-5 w-full max-w-sm" />
+        <Progress value={pct} label={`${pct}% through this ${entry?.unit ?? "chapter"}`} showValue={false} className="mt-4 w-full max-w-xs" />
       </div>
-      <div className="flex flex-col gap-2 sm:flex-row md:flex-col lg:flex-row">
-        <Button href={href} size="lg" iconRight={<ArrowRight />} className="sm:order-2 md:order-1 lg:order-2">
-          Continue
-        </Button>
-        <Button variant="secondary" size="lg" icon={<Search />} onClick={() => openPalette()} className="sm:order-1 md:order-2 lg:order-1">
+      <div className="flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:items-center">
+        <Button variant="ghost" icon={<Search />} onClick={() => openPalette()}>
           Somewhere else
+        </Button>
+        <Button href={href} size="lg" iconRight={<ArrowRight />}>
+          Continue reading
         </Button>
       </div>
     </section>

@@ -13,10 +13,16 @@ export function BookStatus({ book, chapters, unit }: { book: string; chapters: s
   const s = useProgress();
   const done = finishedCount(s, book, chapters);
   const pos = s.last[book];
-  let text = "Not started";
-  if (done === chapters.length && chapters.length) text = "Finished";
-  else if (pos) text = `Reading ${pos.chapterLabel || pos.chapterTitle} · ${done} of ${chapters.length} ${unit}s finished`;
-  return <span className="text-sm text-white/75">{text}</span>;
+  if (done === chapters.length && chapters.length) return <p className="font-medium text-sk-success">Finished</p>;
+  if (!pos) return <p className="text-sk-muted">Not started</p>;
+  return (
+    <p className="truncate">
+      <span className="font-medium text-sk-accent-text">Reading {pos.chapterLabel || pos.chapterTitle}</span>
+      <span className="text-sk-muted">
+        , {done} of {chapters.length} {unit}s done
+      </span>
+    </p>
+  );
 }
 
 /** The book page's progress panel. */

@@ -1,6 +1,7 @@
 import type { Block, Span } from "@/lib/types";
 import { RecallCards } from "./recall-cards";
 import { Diagram } from "./diagram";
+import { CodeBlock } from "./code-block";
 import {
   AlertTriangle, Code2, Hand, HelpCircle, Info, Lightbulb, Pin, Shuffle, Sparkles, Terminal, Users,
 } from "lucide-react";
@@ -117,14 +118,7 @@ function BlockView({ block: b }: { block: Block }) {
       );
     }
     case "code":
-      return (
-        <div className="code-block">
-          {b.lang && b.lang !== "text" && <span className="code-lang">{b.lang}</span>}
-          <pre>
-            <code>{b.text}</code>
-          </pre>
-        </div>
-      );
+      return <CodeBlock code={b.text} lang={b.lang} />;
     case "table":
       return (
         <div className="table-wrap">

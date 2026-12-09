@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronDown, X } from "lucide-react";
 import { ChapterNav } from "@/components/book-progress";
@@ -28,6 +28,13 @@ export function MobileChapters({
   const [open, setOpen] = useState(false);
   const panel = useModal<HTMLDivElement>(open, () => setOpen(false));
   const here = chapters.find((c) => c.slug === current);
+
+  // ⌘B / Ctrl+B on small screens opens this drawer (see reader-sidebar.tsx).
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener("chapters:open", onOpen);
+    return () => window.removeEventListener("chapters:open", onOpen);
+  }, []);
 
   return (
     <>
