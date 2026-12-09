@@ -1,0 +1,14 @@
+// Cloudflare Workers static assets: serves the static export in out/ from Cloudflare's CDN.
+// Build: npm run build   Deploy: npx wrangler deploy   (see docs/PLAN.md, section 8)
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shelf",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./out",
+    // Pages are exported as /path/index.html; serve /path/ and redirect /path to it.
+    "html_handling": "auto-trailing-slash",
+    // Unknown URLs get out/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}
