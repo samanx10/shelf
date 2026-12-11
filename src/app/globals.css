@@ -802,3 +802,55 @@ html[data-reading] .site-header { opacity: 0; transform: translateY(-100%); }
 @media (prefers-reduced-motion: reduce) {
   html[data-reading] .site-header { transform: none; }
 }
+
+/* ---------- Chapter spread ---------- */
+.chapter-opener { position: relative; isolation: isolate; padding-top: 8px; }
+@media (min-width: 1024px) { .chapter-opener::before { inset: -96px -48px -40px; } }
+/* Nothing decorative may widen the page sideways. clip (not hidden) keeps sticky elements working. */
+body { overflow-x: clip; }
+/* A soft wash of the book's colour behind the opener; it fades out before the text column starts. */
+.chapter-opener::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -96px 0 -40px;
+  background: radial-gradient(60% 70% at 30% 20%, color-mix(in oklab, var(--sk-hue-200) 55%, transparent), transparent 70%);
+  opacity: 0.55;
+}
+.dark .chapter-opener::before { background: radial-gradient(60% 70% at 30% 20%, color-mix(in oklab, var(--sk-hue-900) 70%, transparent), transparent 70%); opacity: 0.6; }
+html.paper:not(.dark) .chapter-opener::before { opacity: 0.35; }
+.opener-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 300;
+  font-size: clamp(5.5rem, 13vw, 9.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+  color: var(--sk-hue-600);
+  margin-bottom: 28px;
+}
+.dark .opener-num { color: var(--sk-hue-400); }
+.opener-kicker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  font: 500 14px/1.4 var(--sk-font-sans); color: var(--sk-muted);
+}
+.opener-rule { width: 20px; height: 1px; background: var(--sk-border-strong); }
+.opener-title {
+  margin-top: 12px;
+  font: 600 clamp(2.25rem, 4.4vw, 3.25rem)/1.05 var(--sk-font-sans);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.opener-meta { margin-top: 18px; display: flex; align-items: center; gap: 8px; font: 400 14px/1.4 var(--sk-font-sans); color: var(--sk-muted); }
+.opener-epigraph { margin-top: 40px; }
+/* The page's one authored entrance: numeral, then title, rising into place. */
+@media (prefers-reduced-motion: no-preference) {
+  .opener-num, .opener-kicker, .opener-title { animation: opener-in 640ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .opener-kicker { animation-delay: 60ms; }
+  .opener-title { animation-delay: 110ms; }
+}
+@keyframes opener-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* Finishing a chapter: the check draws itself once. */
+.check-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: check-draw 520ms 80ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes check-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .check-draw path { animation: none; stroke-dashoffset: 0; } }

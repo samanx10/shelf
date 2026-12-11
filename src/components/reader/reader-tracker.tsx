@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { getProgress, saveBookmark, savePosition, timeLeft, type Position } from "@/lib/progress";
 import type { OutlineItem } from "@/lib/types";
@@ -37,7 +37,6 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, minut
   const [pct, setPct] = useState(0);
   const [resume, setResume] = useState<Position | null>(null);
   const [bookmarked, setBookmarked] = useState(false);
-  const saved = useRef(false);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   // The rail lives in the page grid; find it once the DOM exists.
   // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -74,6 +73,8 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, minut
       const total = rect.height - window.innerHeight + TOP;
       const p = Math.min(1, Math.max(0, (TOP - rect.top) / Math.max(1, total)));
       setPct(p);
+      // Once the reader has moved into the chapter on their own, the resume offer has done its job.
+      if (p > 0.05) setResume(null);
 
       const anchors = article.querySelectorAll<HTMLElement>("[data-anchor]");
       let current: HTMLElement | null = null;
@@ -97,7 +98,6 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, minut
       timer = window.setTimeout(() => {
         if (!current && p < 0.01) return; // still on the title: nothing worth saving yet
         if (!anchorEl) return;
-        saved.current = true;
         savePosition({
           book,
           chapter,
@@ -127,10 +127,6 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, minut
     };
   }, [book, chapter, chapterTitle, chapterLabel, minutes, outline]);
 
-  // Hide the resume offer once the reader has scrolled on their own.
-  useEffect(() => {
-    if (resume && pct > 0.03 && saved.current) setResume(null);
-  }, [pct, resume]);
 
   const sections = outline.filter((o) => o.level === 2);
 
