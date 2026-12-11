@@ -39,26 +39,18 @@ function ThemeToggle({ onDark }: { onDark: boolean }) {
       type="button"
       role="switch"
       aria-checked={dark}
-      aria-label="Dark mode"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={flip}
-      className={`relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full p-1 transition-colors ${
+      className={`grid size-8 shrink-0 place-items-center rounded-[10px] transition-colors ${
         onDark ? "bg-white/12 ring-1 ring-white/20" : "bg-sk-well ring-1 ring-sk-border"
       }`}
     >
-      {/* Sliding thumb: a small depth disc. */}
-      <span
-        aria-hidden
-        className={`absolute top-1 left-1 size-6 rounded-full bg-linear-to-b from-white to-neutral-200 shadow-[0_1px_2px_rgb(0_0_0/0.3)] ring-1 ring-black/10 transition-transform duration-(--sk-motion-base) ease-sk-out motion-reduce:transition-none ${
-          dark ? "translate-x-7" : "translate-x-0"
-        }`}
-      />
-      <span aria-hidden className="relative z-[1] grid size-6 place-items-center">
-        <Sun className={`size-3.5 ${dark ? (onDark ? "text-white/60" : "text-sk-muted") : "text-amber-600"}`} />
-      </span>
-      <span aria-hidden className="relative z-[1] grid size-6 place-items-center">
-        <Moon className={`size-3.5 ${dark ? "text-indigo-600" : onDark ? "text-white/60" : "text-sk-muted"}`} />
-      </span>
+      {dark ? (
+        <Sun className={`size-4 ${onDark ? "text-white" : "text-sk-ink"}`} aria-hidden />
+      ) : (
+        <Moon className={`size-4 ${onDark ? "text-white" : "text-sk-ink"}`} aria-hidden />
+      )}
     </button>
   );
 }
