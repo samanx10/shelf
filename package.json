@@ -9,6 +9,7 @@
     "lint": "eslint",
     "predev": "node scripts/prepare-content.mjs",
     "prebuild": "node scripts/prepare-content.mjs",
+    "postbuild": "node scripts/flatten-segments.mjs",
     "typecheck": "tsc --noEmit",
     "deploy": "wrangler deploy"
   },

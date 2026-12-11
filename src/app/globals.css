@@ -431,6 +431,8 @@ html { background: var(--sk-floor); }
   outline: 2px solid var(--sk-ring);
   outline-offset: 2px;
 }
+/* The palette's search box is the dialog's only field and already has the caret: no box around it. */
+.palette-input:focus-visible { outline: none; }
 
 /* Thin scrollbars for the side rails, in both themes. */
 .rail { scrollbar-width: thin; scrollbar-color: var(--sk-border-strong) transparent; }
@@ -630,7 +632,9 @@ html { background: var(--sk-floor); }
   box-shadow: var(--sk-shadow-card);
   cursor: zoom-in;
 }
-.dark .diagram-plate { background: #f1f1ee; filter: brightness(0.9); border-color: transparent; }
+/* Dark mode: flip the paper diagrams' lightness but keep their hues, so they sit in the page instead of glaring. */
+.dark .diagram-plate { background: #141414; border-color: var(--sk-border); }
+.dark .diagram-plate img, .dark .diagram-lightbox img { filter: invert(0.92) hue-rotate(180deg) saturate(1.15); }
 .diagram-plate img { display: block; margin-inline: auto; max-width: 100%; max-height: 70vh; width: auto; height: auto; }
 .diagram-zoom {
   position: absolute; top: 10px; right: 10px; display: grid; place-items: center;

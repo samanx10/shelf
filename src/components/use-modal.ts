@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 /**
  * Shared behaviour for every overlay (palette, chapter drawer, diagram lightbox):
@@ -13,6 +13,14 @@ export function useModal<T extends HTMLElement>(open: boolean, onClose: () => vo
   useEffect(() => {
     close.current = onClose;
   });
+
+  // Focus inside the overlay in the same frame it mounts, so keys typed right after opening land in it.
+  useLayoutEffect(() => {
+    if (!open || !ref.current) return;
+    const auto = ref.current.querySelector<HTMLElement>("[data-autofocus]");
+    const first = ref.current.querySelector<HTMLElement>('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])');
+    (auto ?? first ?? ref.current).focus();
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -29,11 +37,6 @@ export function useModal<T extends HTMLElement>(open: boolean, onClose: () => vo
           'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])',
         ) ?? [],
       ).filter((el) => el.offsetParent !== null);
-
-    const t = window.setTimeout(() => {
-      const auto = ref.current?.querySelector<HTMLElement>("[data-autofocus]");
-      (auto ?? focusables()[0] ?? ref.current)?.focus();
-    }, 0);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -55,7 +58,6 @@ export function useModal<T extends HTMLElement>(open: boolean, onClose: () => vo
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(t);
       document.removeEventListener("keydown", onKey);
       root.style.overflow = prevOverflow;
       root.style.paddingRight = "";

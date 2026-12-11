@@ -204,11 +204,21 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
         </div>
       )}
 
-      <div className="fixed right-4 bottom-4 z-40 sm:right-6" role="status" aria-live="polite">
-        <Button variant={bookmarked ? "secondary" : "ghost"} size="sm" icon={bookmarked ? <Check /> : <Bookmark />} onClick={bookmarkLine}>
-          {bookmarked ? "Bookmarked" : "Bookmark at this line"}
-        </Button>
-      </div>
+      {/* One floating control at a time: while "Jump back" is offered, the bookmark steps aside. */}
+      {!resume && (
+        <div className="fixed right-4 bottom-4 z-40 sm:right-6" role="status" aria-live="polite">
+          <Button
+            variant={bookmarked ? "secondary" : "ghost"}
+            size="sm"
+            icon={bookmarked ? <Check /> : <Bookmark />}
+            onClick={bookmarkLine}
+            aria-label={bookmarked ? "Bookmarked" : "Bookmark this line"}
+            className="bg-sk-floor/80 backdrop-blur"
+          >
+            <span className="hidden sm:inline">{bookmarked ? "Bookmarked" : "Bookmark this line"}</span>
+          </Button>
+        </div>
+      )}
     </>
   );
 }

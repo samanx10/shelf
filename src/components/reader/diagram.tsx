@@ -47,7 +47,7 @@ export function Diagram({ src, caption, w, h }: { src: string; caption: string; 
             {/* Scrolls (and pinch-zooms on touch) when the diagram is bigger than the screen. */}
             <div className="flex-1 overflow-auto overscroll-contain px-4 pb-6 sm:px-6" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
               <div
-                className="mx-auto w-[min(1400px,max(92vw,720px))] rounded-[16px] bg-white p-4 sm:p-6"
+                className="diagram-lightbox mx-auto w-[min(1400px,max(92vw,720px))] rounded-[16px] bg-white p-4 sm:p-6 dark:bg-[#141414]"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

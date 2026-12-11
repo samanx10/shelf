@@ -65,7 +65,8 @@ function snippetFor(text: string, terms: string[]) {
 
 function Highlight({ text, terms }: { text: string; terms: string[] }) {
   if (!terms.length) return <>{text}</>;
-  const re = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
+  // Mark matches only at the start of a word: "ing" should not light up the middle of "nothing".
+  const re = new RegExp(`(?<![\\p{L}\\p{N}])(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "giu");
   return (
     <>
       {text.split(re).map((part, i) =>
@@ -96,12 +97,18 @@ export function CommandPalette() {
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const panel = useModal<HTMLDivElement>(open, () => setOpen(false));
+  // Between ⌘K and the input mounting, keys would go to the page. Catch them and type them in.
+  const opening = useRef(false);
+  useEffect(() => {
+    if (!open) opening.current = false;
+  }, [open]);
 
   const show = useCallback(
     (s?: string) => {
       setScope(s ?? currentBook ?? "all");
       setQuery("");
       setSel(0);
+      opening.current = true;
       setOpen(true);
     },
     [currentBook],
@@ -109,6 +116,13 @@ export function CommandPalette() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (opening.current && document.activeElement !== input.current) {
+        if (e.key.length === 1 && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault();
+          setQuery((q) => q + e.key);
+          return;
+        }
+      } else opening.current = false;
       const typing = (e.target as HTMLElement)?.closest("input, textarea, [contenteditable]");
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
@@ -245,7 +259,7 @@ export function CommandPalette() {
               } else if (e.key === "Enter" && hits[sel]) go(hits[sel]);
             }}
             placeholder="Type a phrase you remember, a topic or a chapter…"
-            className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-sk-muted focus-visible:outline-none"
+            className="palette-input h-14 flex-1 bg-transparent text-base outline-none placeholder:text-sk-muted focus-visible:outline-none"
             aria-label="Search the books"
           />
           <button type="button" onClick={() => setOpen(false)} className="grid size-8 place-items-center rounded-[10px] text-sk-muted hover:bg-sk-hover" aria-label="Close">
