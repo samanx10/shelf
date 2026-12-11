@@ -5,8 +5,8 @@ import { createHighlighter, type Highlighter } from "shiki";
 // Both themes are baked in as CSS variables (--shiki-light / --shiki-dark); globals.css picks one
 // based on the site theme, so code follows light and dark mode with no JavaScript.
 const THEMES = { light: "github-light-default", dark: "github-dark-default" } as const;
-const LANGS = ["bash", "go", "json", "yaml", "python", "typescript", "tsx", "javascript", "toml", "diff", "dockerfile"];
-const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", zsh: "bash", ts: "typescript", js: "javascript", yml: "yaml", py: "python" };
+const LANGS = ["bash", "go", "json", "yaml", "python", "typescript", "tsx", "javascript", "toml", "diff", "dockerfile", "powershell"];
+const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", zsh: "bash", ts: "typescript", js: "javascript", yml: "yaml", py: "python", ps1: "powershell", pwsh: "powershell" };
 
 let highlighter: Promise<Highlighter> | null = null;
 

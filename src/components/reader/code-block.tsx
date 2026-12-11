@@ -1,7 +1,7 @@
 import { highlight } from "@/lib/highlight";
 import { CopyButton } from "./copy-button";
 
-const LABEL: Record<string, string> = { bash: "Shell", go: "Go", json: "JSON", yaml: "YAML", python: "Python", ts: "TypeScript" };
+const LABEL: Record<string, string> = { bash: "Shell", go: "Go", json: "JSON", yaml: "YAML", python: "Python", ts: "TypeScript", powershell: "PowerShell" };
 
 /** A code slab: highlighted at build time, with the language and a copy button in a header bar. */
 export async function CodeBlock({ code, lang }: { code: string; lang: string }) {

@@ -2,8 +2,9 @@ import type { Block, Span } from "@/lib/types";
 import { RecallCards } from "./recall-cards";
 import { Diagram } from "./diagram";
 import { CodeBlock } from "./code-block";
+import { CodeOsBlock } from "./code-os-block";
 import {
-  AlertTriangle, Code2, Hand, HelpCircle, Info, Lightbulb, Pin, Shuffle, Sparkles, Terminal, Users,
+  AlertTriangle, Code2, Hand, HelpCircle, Info, Laptop, Lightbulb, Pin, Shuffle, Sparkles, Terminal, Users,
 } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 
@@ -42,6 +43,10 @@ const CALLOUTS: Record<string, CalloutStyle> = {
   Warning: { icon: AlertTriangle, tone: "callout-red" },
   "In the code": { icon: Code2, tone: "callout-slate" },
   "Contributor lens": { icon: Users, tone: "callout-teal" },
+  // Shown only to readers on that system (data-os-variant); the PDF prints all three.
+  "On macOS": { icon: Laptop, tone: "callout-slate" },
+  "On Linux": { icon: Laptop, tone: "callout-slate" },
+  "On Windows": { icon: Laptop, tone: "callout-slate" },
 };
 
 export function Quote({ block }: { block: Extract<Block, { k: "quote" }> }) {
@@ -63,7 +68,7 @@ function Callout({ block }: { block: Extract<Block, { k: "callout" }> }) {
   const style = CALLOUTS[block.kind] ?? { icon: Info, tone: "callout-neutral" };
   const Icon = style.icon;
   return (
-    <aside id={block.id} data-anchor className={`callout ${style.tone}`}>
+    <aside id={block.id} data-anchor data-os-variant={block.os} className={`callout ${style.tone}`}>
       <div className="callout-label">
         <span className="callout-icon" aria-hidden>
           <Icon className="size-4" />
@@ -119,6 +124,8 @@ function BlockView({ block: b }: { block: Block }) {
     }
     case "code":
       return <CodeBlock code={b.text} lang={b.lang} />;
+    case "code-os":
+      return <CodeOsBlock variants={b.variants} />;
     case "table":
       return (
         <div className="table-wrap">

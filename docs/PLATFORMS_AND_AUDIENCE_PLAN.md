@@ -1,7 +1,7 @@
 # Plan: every OS, every reader
 
 Plan for the Envoy Gateway book (*From Zero to Envoy Gateway Contributor*) and the Shelf site. Written
-2026-12-12. Status: **approved 2026-12-12; Phase 0 done**.
+2026-12-12. Status: **approved 2026-12-12; Phases 0, 1 and 2 done** (engine and site; content phases next).
 
 Decisions (2026-12-12): Windows means **WSL 2 only**. Linux covers **Debian, Ubuntu and Fedora**. The audience
 pass covers **this book only**, not *How to Think in the AI Era*.
@@ -142,9 +142,10 @@ wsl --install -d Ubuntu
 - **Reading settings** gets one more row, "Your system", built with the existing radiogroup component, so
   the setting can be found without a code block on screen.
 - OS callouts reuse the existing callout style and are hidden when they do not match.
-- Search indexes the shared text once, plus every variant, so searching for `brew` or `apt` still finds the
-  step.
-- "Reset site data" also clears `shelf:os`.
+- Search: unchanged. The site has never indexed code blocks (only prose), so variants need nothing.
+- "Reset site data" also clears `shelf:os` (it already clears all of localStorage).
+- Built 2026-12-12: `src/lib/platform-config.ts` (pre-paint `OS_SCRIPT`), `src/lib/platform.ts`, `reader/os-switch.tsx`,
+  `reader/code-os-block.tsx`. Checked: pixel diff against `docs/baseline/` shows no change outside the new block.
 
 Before merging, check against the UX and design baseline in `docs/UX_AUDIT.md` and `docs/DESIGN_AUDIT.md`:
 same tokens, radius, hairlines and focus rings; light, paper and dark themes; mobile width.

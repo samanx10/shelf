@@ -5,8 +5,9 @@ export type Block =
   | { k: "p"; id: string; s: Span[] }
   | { k: "list"; o: number; items: Block[][] }
   | { k: "code"; lang: string; text: string }
+  | { k: "code-os"; variants: { os: "macos" | "linux" | "windows"; label: string; lang: string; text: string }[] }
   | { k: "table"; rows: Span[][][] }
-  | { k: "callout"; id: string; kind: string; children: Block[] }
+  | { k: "callout"; id: string; kind: string; children: Block[]; os?: "macos" | "linux" | "windows" }
   | { k: "quote"; id: string; s: Span[]; cite: Span[] }
   | { k: "diagram"; src: string; caption: string; type: string; w: number; h: number }
   | { k: "cards"; cards: { q: string; a: string }[] }

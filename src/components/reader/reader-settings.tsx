@@ -13,6 +13,7 @@ import {
   type PageTheme,
   type ReaderPrefs,
 } from "@/lib/reader-prefs";
+import { OS_LIST, OS_NAMES, setOs, useOs } from "@/lib/platform";
 
 /** One row of mutually exclusive choices, as radio buttons (arrow keys move between them). */
 function Segmented<T extends string>({
@@ -80,6 +81,7 @@ function usePageTheme(): [PageTheme, (t: PageTheme) => void] {
 /** "Aa" in the reader header: text size, line width, spacing, typeface, page colour and focus mode. */
 export function ReaderSettings() {
   const prefs = useReaderPrefs();
+  const os = useOs();
   const [open, setOpen] = useState(false);
   const [theme, changeTheme] = usePageTheme();
   const root = useRef<HTMLDivElement>(null);
@@ -208,6 +210,12 @@ export function ReaderSettings() {
               { value: "paper", label: <span className="flex items-center justify-center gap-1.5"><i className="size-3 rounded-full bg-[#f3ead7] ring-1 ring-black/15" />Paper</span> },
               { value: "dark", label: <span className="flex items-center justify-center gap-1.5"><i className="size-3 rounded-full bg-[#18181b] ring-1 ring-white/25" />Dark</span> },
             ]}
+          />
+          <Segmented
+            label="Your system (for commands)"
+            value={os ?? "macos"}
+            onChange={(o) => setOs(o)}
+            options={OS_LIST.map((o) => ({ value: o, label: OS_NAMES[o] }))}
           />
 
           <label className="flex cursor-pointer items-start gap-3 border-t border-sk-hairline pt-4">

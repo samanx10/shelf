@@ -55,7 +55,7 @@
    "blurb": "The developer workflow, the community's rules and a first real contribution, end to end."
   }
  ],
- "words": 118830,
+ "words": 118908,
  "chapters": [
   {
    "slug": "00-how-to-use-this-book",
@@ -415,7 +415,7 @@
    "label": "Day 5",
    "title": "Containers and Kubernetes Basics",
    "fullTitle": "Day 5 - Containers and Kubernetes Basics",
-   "words": 7141,
+   "words": 7219,
    "minutes": 31,
    "part": "Part III · Kubernetes",
    "outline": [
