@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Library, Moon, Search, Sun } from "lucide-react";
 import { openPalette } from "./search/command-palette";
 import { isMac } from "@/lib/text";
+import { lightVariant, setTheme } from "@/lib/reader-prefs";
 
 /**
  * Light/dark toggle, always in the header on every page and screen size.
@@ -14,25 +15,26 @@ function ThemeToggle({ onDark }: { onDark: boolean }) {
   const [dark, setDark] = useState(false);
   useEffect(() => {
     // The pre-paint script in layout.tsx already set the class; mirror it once mounted.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setDark(document.documentElement.classList.contains("dark"));
+    const sync = () => setDark(document.documentElement.classList.contains("dark"));
+    sync();
     const mq = matchMedia("(prefers-color-scheme: dark)");
     const onChange = () => {
       const saved = localStorage.getItem("shelf:theme");
       if (saved === "light" || saved === "dark") return; // an explicit choice wins over the system
       document.documentElement.classList.toggle("dark", mq.matches);
-      setDark(mq.matches);
+      document.documentElement.classList.toggle("paper", !mq.matches && lightVariant() === "paper");
+      sync();
     };
     mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
+    window.addEventListener("shelf:theme", sync); // the reader settings panel can change it too
+    return () => {
+      mq.removeEventListener("change", onChange);
+      window.removeEventListener("shelf:theme", sync);
+    };
   }, []);
 
-  const flip = () => {
-    const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    localStorage.setItem("shelf:theme", next ? "dark" : "light");
-    setDark(next);
-  };
+  // Back from dark mode, the reader's light variant (white or paper) returns.
+  const flip = () => setTheme(dark ? lightVariant() : "dark");
 
   return (
     <button
@@ -112,7 +114,17 @@ function useScrollMorph() {
   return { ref, floating };
 }
 
-function HeaderBar({ children, onDark, className = "" }: { children?: ReactNode; onDark: boolean; className?: string }) {
+function HeaderBar({
+  children,
+  actions,
+  onDark,
+  className = "",
+}: {
+  children?: ReactNode;
+  actions?: ReactNode;
+  onDark: boolean;
+  className?: string;
+}) {
   return (
     <div className={`mx-auto flex items-center gap-3 px-4 sm:px-6 ${className}`}>
       <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[10px] text-base font-semibold tracking-tight">
@@ -120,6 +132,7 @@ function HeaderBar({ children, onDark, className = "" }: { children?: ReactNode;
         <span>Shelf</span>
       </Link>
       <div className="flex min-w-0 flex-1 items-center gap-2 text-sm">{children}</div>
+      {actions}
       <SearchTrigger onDark={onDark} />
       <ThemeToggle onDark={onDark} />
     </div>
@@ -140,14 +153,25 @@ export function MorphHeader() {
  * The one header. `wide` aligns it with the three-column reader; otherwise it uses the page container.
  * `onDark` is for headers that sit on the silk.
  */
-export function SiteHeader({ children, wide = false, onDark = false }: { children?: ReactNode; wide?: boolean; onDark?: boolean }) {
+export function SiteHeader({
+  children,
+  actions,
+  wide = false,
+  onDark = false,
+}: {
+  children?: ReactNode;
+  /** Extra controls just before search, e.g. the reader's text settings. */
+  actions?: ReactNode;
+  wide?: boolean;
+  onDark?: boolean;
+}) {
   return (
     <header
-      className={`sticky top-0 z-30 ${
+      className={`site-header sticky top-0 z-30 ${
         onDark ? "text-white" : "border-b border-sk-hairline bg-sk-floor/85 text-sk-ink backdrop-blur-xl"
       }`}
     >
-      <HeaderBar onDark={onDark} className={`h-14 ${wide ? "max-w-[90rem]" : "max-w-6xl"}`}>
+      <HeaderBar onDark={onDark} actions={actions} className={`h-14 ${wide ? "max-w-[90rem]" : "max-w-6xl"}`}>
         {children}
       </HeaderBar>
     </header>

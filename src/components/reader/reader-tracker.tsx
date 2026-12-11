@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { getProgress, saveBookmark, savePosition, type Position } from "@/lib/progress";
+import { getProgress, saveBookmark, savePosition, timeLeft, type Position } from "@/lib/progress";
 import type { OutlineItem } from "@/lib/types";
 import { Bookmark, Check, CornerDownLeft, X } from "lucide-react";
 import { Button } from "@/components/skins/button-depth";
@@ -13,6 +13,7 @@ type Props = {
   chapter: string;
   chapterTitle: string;
   chapterLabel: string;
+  minutes: number;
   outline: OutlineItem[];
 };
 
@@ -29,7 +30,7 @@ export function flashAnchor(id: string) {
 }
 
 /** Saves where you are as you read, draws the progress bar and the "On this page" rail. */
-export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outline }: Props) {
+export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, minutes, outline }: Props) {
   const [active, setActive] = useState<string>(outline[0]?.id ?? "");
   const [currentAnchor, setCurrentAnchor] = useState<string>(outline[0]?.id ?? "");
   const [currentSection, setCurrentSection] = useState<string>(outline[0]?.text ?? chapterTitle);
@@ -107,6 +108,7 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
           snippet: cutWords(anchorEl.textContent ?? "", 160),
           pct: p,
           at: Date.now(),
+          minutes,
         });
       }, 400);
     };
@@ -123,7 +125,7 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [book, chapter, chapterTitle, chapterLabel, outline]);
+  }, [book, chapter, chapterTitle, chapterLabel, minutes, outline]);
 
   // Hide the resume offer once the reader has scrolled on their own.
   useEffect(() => {
@@ -131,7 +133,6 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
   }, [pct, resume]);
 
   const sections = outline.filter((o) => o.level === 2);
-  const unit = chapterLabel ? chapterLabel.split(" ")[0].toLowerCase() : "section";
 
   const bookmarkLine = () => {
     const anchorEl = document.getElementById(currentAnchor);
@@ -146,6 +147,7 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
       snippet: cutWords(anchorEl.textContent ?? "", 160),
       pct,
       at: Date.now(),
+      minutes,
     });
     setBookmarked(true);
   };
@@ -177,7 +179,7 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-sm text-sk-muted tabular-nums">{Math.round(pct * 100)}% through this {unit}</p>
+            <p className="mt-4 text-sm text-sk-muted tabular-nums">{timeLeft(minutes, pct)}</p>
           </nav>,
           slot,
         )}
@@ -186,8 +188,11 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
         <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4" role="status">
           <div className="flex w-full max-w-xl items-center gap-3 rounded-[16px] border border-sk-border bg-sk-overlay/95 py-2 pr-2 pl-4 shadow-sk-popover backdrop-blur">
             <div className="min-w-0 flex-1 text-sm">
-              <p className="font-medium text-sk-ink">You were {Math.round(resume.pct * 100)}% through</p>
-              <p className="hidden truncate text-sk-muted min-[480px]:block">{resume.section}</p>
+              <p className="font-medium text-sk-ink">Pick up where you stopped</p>
+              <p className="truncate text-sk-muted">
+                {resume.section}
+                <span className="hidden min-[480px]:inline"> · {timeLeft(resume.minutes ?? minutes, resume.pct)}</span>
+              </p>
             </div>
             <Button
               size="sm"
@@ -206,7 +211,7 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
 
       {/* One floating control at a time: while "Jump back" is offered, the bookmark steps aside. */}
       {!resume && (
-        <div className="fixed right-4 bottom-4 z-40 sm:right-6" role="status" aria-live="polite">
+        <div className="reader-float fixed right-4 bottom-4 z-40 sm:right-6" role="status" aria-live="polite">
           <Button
             variant={bookmarked ? "secondary" : "ghost"}
             size="sm"

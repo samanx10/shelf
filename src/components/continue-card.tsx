@@ -4,7 +4,7 @@ import { ArrowRight, Bookmark, History, RotateCcw, Search } from "lucide-react";
 import { Button } from "@/components/skins/button-depth";
 import { ResetDataButton } from "@/components/reset-data";
 import { Progress } from "@/components/skins/progress-depth";
-import { lastAnywhere, timeAgo, useProgress } from "@/lib/progress";
+import { lastAnywhere, timeAgo, timeLeft, useProgress } from "@/lib/progress";
 import { SHELF } from "@/lib/books";
 import { openPalette } from "./search/command-palette";
 
@@ -35,7 +35,7 @@ export function ContinueCard() {
         <p className="mt-1 truncate text-sm text-sk-muted">
           {entry?.title}, {pos.section}
         </p>
-        <Progress value={pct} label={`${pct}% through this ${entry?.unit ?? "chapter"}`} showValue={false} className="mt-4 w-full max-w-xs" />
+        <Progress value={pct} label={timeLeft(pos.minutes, pos.pct)} showValue={false} className="mt-4 w-full max-w-xs" />
       </div>
       <div className="flex shrink-0 flex-col items-end gap-3">
         <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
@@ -53,7 +53,7 @@ export function ContinueCard() {
 }
 
 /** Book page hero: Continue when there is a saved place, otherwise Start reading. */
-export function HeroActions({ book, first, unit }: { book: string; first: string; unit: string }) {
+export function HeroActions({ book, first }: { book: string; first: string }) {
   const s = useProgress();
   const pos = s.bookmark?.book === book ? s.bookmark : s.last[book];
   const bookmarked = s.bookmark?.book === book;
@@ -62,7 +62,7 @@ export function HeroActions({ book, first, unit }: { book: string; first: string
       <div className="space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <Button variant="inverse" size="lg" href={`/${book}/${pos.chapter}/#${pos.anchor}`} iconRight={<ArrowRight />}>
-            {bookmarked ? "Continue from bookmark" : `Continue ${pos.chapterLabel || pos.chapterTitle}`}
+            {bookmarked ? "Continue from bookmark" : `Continue: ${pos.chapterLabel || pos.chapterTitle}`}
           </Button>
           <Button
             variant="ghost"
@@ -75,7 +75,7 @@ export function HeroActions({ book, first, unit }: { book: string; first: string
           </Button>
         </div>
         <p className="text-sm text-white/75">
-          {Math.round(pos.pct * 100)}% through this {unit} · {pos.section} · {timeAgo(pos.at)}
+          {timeLeft(pos.minutes, pos.pct)} · {pos.section} · {timeAgo(pos.at)}
         </p>
       </div>
     );

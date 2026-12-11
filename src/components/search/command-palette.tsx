@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookOpen, CornerDownLeft, History, Search, TextQuote, X } from "lucide-react";
 import { SHELF } from "@/lib/books";
 import { useModal } from "@/components/use-modal";
-import { timeAgo, useProgress } from "@/lib/progress";
+import { timeAgo, timeLeft, useProgress } from "@/lib/progress";
 import type { Book, SearchRecord } from "@/lib/types";
 
 type Doc = SearchRecord & { key: string; book: string };
@@ -166,7 +166,7 @@ export function CommandPalette() {
           chapter: r.chapter,
           anchor: r.anchor,
           title: `${r.chapterLabel ? r.chapterLabel + " · " : ""}${r.chapterTitle}`,
-          meta: `${Math.round(r.pct * 100)}% · ${r.section} · ${timeAgo(r.at)}`,
+          meta: `${timeLeft(r.minutes, r.pct)} · ${r.section} · ${timeAgo(r.at)}`,
           snippet: r.snippet,
         }));
     }

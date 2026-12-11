@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Literata } from "next/font/google";
 import { CommandPalette } from "@/components/search/command-palette";
 import { SIDEBAR_SCRIPT } from "@/lib/sidebar-config";
+import { READER_SCRIPT } from "@/lib/reader-config";
 import "./globals.css";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -29,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable} antialiased`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SIDEBAR_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + SIDEBAR_SCRIPT + READER_SCRIPT }} />
       </head>
       <body data-hue="graphite" className="min-h-dvh bg-sk-floor font-sans text-sk-ink">
         <a href="#content" className="skip-link">

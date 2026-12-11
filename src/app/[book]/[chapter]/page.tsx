@@ -11,6 +11,7 @@ import { ChapterNav } from "@/components/book-progress";
 import { MobileChapters } from "@/components/reader/mobile-chapters";
 import { ReaderSidebar, SidebarToggle } from "@/components/reader/reader-sidebar";
 import { MarkDone } from "@/components/reader/mark-done";
+import { FocusMode, ReaderSettings } from "@/components/reader/reader-settings";
 import { getBook, getChapter } from "@/lib/content";
 import { SHELF, chapterName, shelfEntry } from "@/lib/books";
 
@@ -52,7 +53,7 @@ export default async function ChapterPage({ params }: PageProps<"/[book]/[chapte
   return (
     <BookProvider slug={slug}>
       <div data-hue={entry.hue}>
-        <SiteHeader wide>
+        <SiteHeader wide actions={<ReaderSettings />}>
           <SidebarToggle />
           <Link href={`/${slug}/`} className="hidden shrink-0 text-sk-muted hover:text-sk-ink md:inline">
             / {entry.short}
@@ -67,7 +68,7 @@ export default async function ChapterPage({ params }: PageProps<"/[book]/[chapte
           </ReaderSidebar>
 
           <main id="content" className="min-w-0 py-12 sm:py-16 lg:px-12">
-            <header className="mx-auto max-w-[40rem]">
+            <header className="mx-auto max-w-(--reader-measure)">
               {chapter.part && <p className="eyebrow">{chapter.part}</p>}
               {chapter.label && <p className="mt-4 text-sm font-semibold text-sk-accent-text">{chapter.label}</p>}
               <h1 className="mt-1 text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance">{chapter.title}</h1>
@@ -81,11 +82,11 @@ export default async function ChapterPage({ params }: PageProps<"/[book]/[chapte
               )}
             </header>
 
-            <article id="chapter-body" className="book-prose mx-auto mt-12 max-w-[40rem]">
+            <article id="chapter-body" className="book-prose mx-auto mt-12 max-w-(--reader-measure)">
               <Blocks blocks={chapter.blocks} />
             </article>
 
-            <footer className="mx-auto mt-16 max-w-[40rem] space-y-4">
+            <footer className="mx-auto mt-16 max-w-(--reader-measure) space-y-4">
               <MarkDone book={slug} chapter={chSlug} unit={chapter.kind === "chapter" ? entry.unit : "section"} />
               <nav className="grid gap-4 sm:grid-cols-2" aria-label="Previous and next">
                 {prev ? (
@@ -126,7 +127,15 @@ export default async function ChapterPage({ params }: PageProps<"/[book]/[chapte
 
           <aside id="outline-slot" data-scroll className="rail sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto py-12 xl:block" />
         </div>
-        <ReaderTracker book={slug} chapter={chSlug} chapterTitle={chapter.title} chapterLabel={chapter.label} outline={chapter.outline} />
+        <ReaderTracker
+          book={slug}
+          chapter={chSlug}
+          chapterTitle={chapter.title}
+          chapterLabel={chapter.label}
+          minutes={chapter.minutes}
+          outline={chapter.outline}
+        />
+        <FocusMode />
         <SiteFooter wide />
       </div>
     </BookProvider>

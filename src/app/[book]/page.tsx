@@ -53,7 +53,7 @@ export default async function BookPage({ params }: PageProps<"/[book]">) {
               <h1 className="mt-4 text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] text-balance">{book.title}</h1>
               <p className="mt-4 max-w-2xl text-base text-pretty text-white/75 sm:text-xl sm:leading-relaxed">{book.subtitle}</p>
               <div className="mt-8">
-                <HeroActions book={slug} first={book.chapters[0].slug} unit={entry.unit} />
+                <HeroActions book={slug} first={book.chapters[0].slug} />
               </div>
             </div>
             <div className="rounded-[16px] bg-white/8 p-6 ring-1 ring-white/12 backdrop-blur">

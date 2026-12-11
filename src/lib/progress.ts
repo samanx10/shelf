@@ -15,6 +15,7 @@ export type Position = {
   snippet: string; // first words of that paragraph, to recognise the spot
   pct: number; // 0..1 through the chapter
   at: number; // epoch ms
+  minutes?: number; // the chapter's reading time, for "12 min left" (older saves lack it)
 };
 
 export type ChapterProgress = { pct: number; done: boolean; at: number };
@@ -160,6 +161,17 @@ export function bookPercent(s: ProgressState, book: string, chapters: string[]):
     return acc + (p?.done ? 1 : Math.min(p?.pct ?? 0, 1));
   }, 0);
   return Math.round((sum / chapters.length) * 100);
+}
+
+/** Reading time left, e.g. "12 min left"; readers act on time, not on percentages. */
+export function timeLeft(minutes: number | undefined, pct: number): string {
+  if (pct >= 0.98) return "Finished";
+  if (!minutes) return `${Math.round(pct * 100)}% read`;
+  const left = Math.max(1, Math.round(minutes * (1 - pct)));
+  if (left < 60) return `${left} min left`;
+  const h = Math.floor(left / 60);
+  const m = left % 60;
+  return m ? `${h} h ${m} min left` : `${h} h left`;
 }
 
 export function timeAgo(at: number): string {
