@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { BookOpen, Check, Circle } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Circle } from "lucide-react";
 import { Progress } from "@/components/skins/progress-depth";
-import { bookPercent, finishedCount, useProgress } from "@/lib/progress";
+import { bookPercent, finishedCount, timeLeft, useProgress } from "@/lib/progress";
 import { chapterChip, groupOf } from "@/lib/books";
 import type { ChapterMeta } from "@/lib/types";
 
@@ -98,5 +98,53 @@ export function ChapterNav({ book, chapters, current }: { book: string; chapters
         })}
       </ul>
     </nav>
+  );
+}
+
+/**
+ * Book page, for returning readers: the one chapter to read next, lifted out of the list.
+ * New readers already have "Start reading" in the hero, so this stays hidden for them.
+ */
+export function UpNext({
+  book,
+  chapters,
+}: {
+  book: string;
+  chapters: { slug: string; label: string; title: string; minutes: number; preview: string }[];
+}) {
+  const s = useProgress();
+  const started = chapters.some((c) => s.chapters[`${book}/${c.slug}`]);
+  if (!started) return null;
+  // The chapter they are in, if unfinished; otherwise the first unfinished one after it.
+  const at = Math.max(0, chapters.findIndex((c) => c.slug === s.last[book]?.chapter));
+  const open = (c: (typeof chapters)[number]) => !s.chapters[`${book}/${c.slug}`]?.done;
+  const next = chapters.slice(at).find(open) ?? chapters.find(open);
+  if (!next) {
+    return (
+      <p className="flex items-center gap-2 rounded-[16px] border border-sk-accent-border bg-sk-accent-subtle px-5 py-4 font-medium text-sk-accent-subtle-fg">
+        <Check className="size-5" aria-hidden /> You have finished this book.
+      </p>
+    );
+  }
+  const p = s.chapters[`${book}/${next.slug}`]?.pct ?? 0;
+  return (
+    <Link
+      href={`/${book}/${next.slug}/`}
+      className="group flex flex-col gap-4 rounded-[20px] border border-sk-accent-border bg-sk-accent-subtle p-5 shadow-sk-card transition-[box-shadow,translate] duration-(--sk-motion-base) ease-sk-out hover:-translate-y-0.5 hover:shadow-sk-raised motion-reduce:transition-none sm:flex-row sm:items-center sm:p-6"
+    >
+      <span className="min-w-0 flex-1">
+        <span className="block text-sm font-medium text-sk-accent-text">
+          {p > 0.02 ? "Continue" : "Up next"} <span className="text-sk-muted">· {timeLeft(next.minutes, p)}</span>
+        </span>
+        <span className="mt-1 block text-xl font-semibold tracking-tight text-sk-ink">
+          {next.label && <span className="text-sk-accent-text">{next.label}: </span>}
+          {next.title}
+        </span>
+        {next.preview && <span className="mt-1 line-clamp-1 block text-sm text-sk-muted">{next.preview}</span>}
+      </span>
+      <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-[12px] bg-sk-accent px-4 py-2.5 text-sm font-semibold text-white shadow-sk-card transition-[gap] group-hover:gap-3 sm:self-center">
+        {p > 0.02 ? "Continue" : "Start"} <ArrowRight className="size-4" aria-hidden />
+      </span>
+    </Link>
   );
 }

@@ -120,3 +120,34 @@ My recommendation is **A, with C's covers**. Both come from the content the book
 4. Recall deck, completion moment and "cards due" (10, 11, retention).
 5. Covers, home hero and book page (14–18).
 6. P3 polish pass.
+
+---
+
+## Status (implemented, not yet pushed)
+
+| # | Item | State |
+|---|---|---|
+| 1 | Jump back and Bookmark overlap | Done: the bookmark steps aside while Jump back shows, and is icon-only on phones |
+| 2 | ⌘K loses keystrokes | Done: overlays focus in the same frame, and keys typed early are buffered |
+| 3 | Dark-mode diagrams | Done: lightness is inverted and hue kept; on paper the diagram blends into the page |
+| 4 | Prefetch 404 | Windows builds only; fixed by `scripts/flatten-segments.mjs` |
+| 5 | Straight quotes | Done: typographer's quotes at build time, code untouched |
+| 6 | Reader settings | Done: size, typeface, width, spacing, page (light, paper, dark), focus mode |
+| 7 | Chapter openers | Done: the chapter spread (signature move A) |
+| 8 | Progress language | Done: time left everywhere |
+| 9 | Focus mode | Done (setting, on by default) |
+| 10 | Recall deck | Done: deck, Knew it / Not yet, spaced schedule |
+| 11 | Chapter end | Done: check draw, n of N, Up next card |
+| 12 | Diagram palette | **Open.** Needs a bookforge renderer change and a re-render of 321 diagrams |
+| 13 | Dark text | Done |
+| 14 | Home hero | Done: both covers stand on the silk |
+| 15 | Covers | Done: typographic CSS covers with a motif per book |
+| 16 | "How reading here works" | Kept as is |
+| 17 | Reset placement | Left as the owner set it in 733b273 |
+| 18 | Book page | Up next card for returning readers; numerals no longer monospace |
+| 19 | Silk edge | Fades in dark mode; in light mode a fade turns grey, so the edge stays |
+| 20 | Button copy | Done ("Continue: Chapter 4") |
+| 21 | Selection colour | Done; scrollbars and caret are still open |
+| 22 | Palette focus box and mid-word highlight | Done |
+| 23 | Sidebar density | Open |
+| Retention | Cards due on home | Done. Highlights, share a passage, J/K keys and PWA are still open |

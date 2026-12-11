@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { HeroActions } from "@/components/continue-card";
-import { BookProgressPanel, ChapterStatus } from "@/components/book-progress";
+import { BookProgressPanel, ChapterStatus, UpNext } from "@/components/book-progress";
 import { getBook } from "@/lib/content";
 import { BOILERPLATE_SECTIONS, SHELF, chapterChip, countable, groupOf, shelfEntry } from "@/lib/books";
 import { aboutHours } from "@/lib/text";
@@ -63,6 +63,22 @@ export default async function BookPage({ params }: PageProps<"/[book]">) {
         </section>
 
         <div className="mx-auto max-w-6xl space-y-12 px-4 py-16 sm:px-6">
+          <UpNext
+            book={slug}
+            chapters={book.chapters
+              .filter((c) => c.kind !== "appendix")
+              .map((c) => ({
+                slug: c.slug,
+                label: c.label,
+                title: c.title,
+                minutes: c.minutes,
+                preview: c.outline
+                  .filter((o) => o.level === 2 && !BOILERPLATE_SECTIONS.has(o.text))
+                  .slice(0, 3)
+                  .map((o) => o.text)
+                  .join(" · "),
+              }))}
+          />
           {groups.map((g) => (
             <section key={g.name} aria-labelledby={`g-${g.name}`}>
               <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
@@ -82,7 +98,7 @@ export default async function BookPage({ params }: PageProps<"/[book]">) {
                   return (
                     <li key={c.slug}>
                       <Link href={`/${slug}/${c.slug}/`} className="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-sk-hover sm:px-6">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-sk-accent-subtle font-sk-mono text-sm font-medium text-sk-accent-subtle-fg">
+                        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-sk-accent-subtle text-sm font-semibold text-sk-accent-subtle-fg tabular-nums">
                           {chip ?? <BookOpen className="size-4" aria-hidden />}
                         </span>
                         <span className="min-w-0 flex-1">
