@@ -115,7 +115,7 @@ export function ReaderSidebar({ bookHref, bookTitle, children }: { bookHref: str
     >
       <div data-scroll className="rail h-full overflow-y-auto py-8 pr-4 pl-0.5">
         <div className="flex items-center justify-between gap-2 pr-1">
-          <Link href={bookHref} className="min-w-0 truncate rounded-[6px] px-2 text-sm font-semibold hover:text-sk-accent-text">
+          <Link href={bookHref} className="min-w-0 truncate rounded-[10px] px-2 text-sm font-semibold hover:text-sk-accent-text">
             {bookTitle}
           </Link>
         </div>

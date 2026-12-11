@@ -72,7 +72,7 @@ function SearchTrigger({ onDark }: { onDark: boolean }) {
     >
       <Search className="size-4 shrink-0" aria-hidden />
       <span className="hidden flex-1 text-left sm:inline">Continue from…</span>
-      <kbd className="hidden rounded-[6px] px-1.5 font-sk-mono text-xs opacity-75 ring-1 ring-current/25 sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
+      <kbd className="hidden rounded-[6px] px-1.5 font-sk-mono text-xs opacity-75 ring-1 ring-current/25 sm:inline">{mac ? "⌘ K" : "Ctrl K"}</kbd>
     </button>
   );
 }
@@ -115,7 +115,7 @@ function useScrollMorph() {
 function HeaderBar({ children, onDark, className = "" }: { children?: ReactNode; onDark: boolean; className?: string }) {
   return (
     <div className={`mx-auto flex items-center gap-3 px-4 sm:px-6 ${className}`}>
-      <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[6px] text-base font-semibold tracking-tight">
+      <Link href="/" className="flex shrink-0 items-center gap-2 rounded-[10px] text-base font-semibold tracking-tight">
         <Library className="size-5" aria-hidden />
         <span>Shelf</span>
       </Link>

@@ -51,9 +51,9 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const SIZES: Record<Size, { label: string; square: string; icon: string }> = {
-  sm: { label: "h-8 gap-1.5 rounded-lg px-3.5 text-[13px]/5 font-semibold", square: "size-8 rounded-lg", icon: "size-3.5" },
+  sm: { label: "h-8 gap-1.5 rounded-[10px] px-3.5 text-[13px]/5 font-semibold", square: "size-8 rounded-[10px]", icon: "size-3.5" },
   md: { label: "h-10 gap-2 rounded-[10px] px-4.5 text-sm/5 font-semibold", square: "size-10 rounded-[10px]", icon: "size-4" },
-  lg: { label: "h-12 gap-2 rounded-xl px-5.5 text-[15px]/6 font-semibold", square: "size-12 rounded-xl", icon: "size-4.5" },
+  lg: { label: "h-12 gap-2 rounded-[10px] px-5.5 text-[15px]/6 font-semibold", square: "size-12 rounded-[10px]", icon: "size-4.5" },
 };
 
 const BASE =

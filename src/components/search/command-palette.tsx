@@ -248,7 +248,7 @@ export function CommandPalette() {
             className="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-sk-muted focus-visible:outline-none"
             aria-label="Search the books"
           />
-          <button type="button" onClick={() => setOpen(false)} className="grid size-8 place-items-center rounded-lg text-sk-muted hover:bg-sk-hover" aria-label="Close">
+          <button type="button" onClick={() => setOpen(false)} className="grid size-8 place-items-center rounded-[10px] text-sk-muted hover:bg-sk-hover" aria-label="Close">
             <X className="size-4" />
           </button>
         </div>
@@ -262,7 +262,7 @@ export function CommandPalette() {
                 setScope(s.slug);
                 setSel(0);
               }}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition ${
+              className={`rounded-[10px] px-3 py-1 text-xs font-medium transition ${
                 scope === s.slug ? "bg-sk-accent-subtle text-sk-accent-subtle-fg ring-1 ring-sk-accent-border" : "text-sk-muted hover:bg-sk-hover hover:text-sk-ink"
               }`}
             >
