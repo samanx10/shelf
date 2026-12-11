@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, History, RotateCcw, Search } from "lucide-react";
+import { ArrowRight, Bookmark, History, RotateCcw, Search } from "lucide-react";
 import { Button } from "@/components/skins/button-depth";
 import { Progress } from "@/components/skins/progress-depth";
 import { lastAnywhere, timeAgo, useProgress } from "@/lib/progress";
@@ -10,11 +10,12 @@ import { openPalette } from "./search/command-palette";
 /** Home: the first thing a returning reader sees, one button back to the exact paragraph. */
 export function ContinueCard() {
   const s = useProgress();
-  const pos = lastAnywhere(s);
+  const pos = s.bookmark ?? lastAnywhere(s);
   if (!pos) return null;
   const entry = SHELF.find((b) => b.slug === pos.book);
   const href = `/${pos.book}/${pos.chapter}/#${pos.anchor}`;
   const pct = Math.round(pos.pct * 100);
+  const bookmarked = s.bookmark !== null;
 
   return (
     <section
@@ -24,7 +25,7 @@ export function ContinueCard() {
     >
       <div className="min-w-0 flex-1">
         <p className="flex items-center gap-1.5 text-sm text-sk-muted">
-          <History className="size-4" aria-hidden /> Where you left off, {timeAgo(pos.at)}
+          {bookmarked ? <Bookmark className="size-4" aria-hidden /> : <History className="size-4" aria-hidden />} {bookmarked ? "Your bookmark" : "Where you left off"}, {timeAgo(pos.at)}
         </p>
         <h2 className="mt-2 text-xl font-semibold tracking-tight text-balance sm:text-2xl">
           {pos.chapterLabel ? `${pos.chapterLabel}: ` : ""}
@@ -40,7 +41,7 @@ export function ContinueCard() {
           Somewhere else
         </Button>
         <Button href={href} size="lg" iconRight={<ArrowRight />}>
-          Continue reading
+          {bookmarked ? "Continue from bookmark" : "Continue reading"}
         </Button>
       </div>
     </section>
@@ -50,13 +51,14 @@ export function ContinueCard() {
 /** Book page hero: Continue when there is a saved place, otherwise Start reading. */
 export function HeroActions({ book, first, unit }: { book: string; first: string; unit: string }) {
   const s = useProgress();
-  const pos = s.last[book];
+  const pos = s.bookmark?.book === book ? s.bookmark : s.last[book];
+  const bookmarked = s.bookmark?.book === book;
   if (pos) {
     return (
       <div className="space-y-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <Button variant="inverse" size="lg" href={`/${book}/${pos.chapter}/#${pos.anchor}`} iconRight={<ArrowRight />}>
-            Continue {pos.chapterLabel || pos.chapterTitle}
+            {bookmarked ? "Continue from bookmark" : `Continue ${pos.chapterLabel || pos.chapterTitle}`}
           </Button>
           <Button
             variant="ghost"

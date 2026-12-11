@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { getProgress, savePosition, type Position } from "@/lib/progress";
+import { getProgress, saveBookmark, savePosition, type Position } from "@/lib/progress";
 import type { OutlineItem } from "@/lib/types";
-import { CornerDownLeft, X } from "lucide-react";
+import { Bookmark, Check, CornerDownLeft, X } from "lucide-react";
 import { Button } from "@/components/skins/button-depth";
 import { cutWords } from "@/lib/text";
 
@@ -31,8 +31,11 @@ export function flashAnchor(id: string) {
 /** Saves where you are as you read, draws the progress bar and the "On this page" rail. */
 export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outline }: Props) {
   const [active, setActive] = useState<string>(outline[0]?.id ?? "");
+  const [currentAnchor, setCurrentAnchor] = useState<string>(outline[0]?.id ?? "");
+  const [currentSection, setCurrentSection] = useState<string>(outline[0]?.text ?? chapterTitle);
   const [pct, setPct] = useState(0);
   const [resume, setResume] = useState<Position | null>(null);
+  const [bookmarked, setBookmarked] = useState(false);
   const saved = useRef(false);
   const [slot, setSlot] = useState<HTMLElement | null>(null);
   // The rail lives in the page grid; find it once the DOM exists.
@@ -81,11 +84,17 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
       }
       if (section) setActive(section.id);
       else if (outline[0]) setActive(outline[0].id);
+      const anchorEl = current ?? anchors[0];
+      if (anchorEl) {
+        setCurrentAnchor(anchorEl.id);
+        setCurrentSection(section?.textContent ?? outline[0]?.text ?? chapterTitle);
+        const bookmark = getProgress().bookmark;
+        setBookmarked(bookmark?.book === book && bookmark.chapter === chapter && bookmark.anchor === anchorEl.id);
+      }
 
       window.clearTimeout(timer);
       timer = window.setTimeout(() => {
         if (!current && p < 0.01) return; // still on the title: nothing worth saving yet
-        const anchorEl = current ?? anchors[0];
         if (!anchorEl) return;
         saved.current = true;
         savePosition({
@@ -123,6 +132,23 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
 
   const sections = outline.filter((o) => o.level === 2);
   const unit = chapterLabel ? chapterLabel.split(" ")[0].toLowerCase() : "section";
+
+  const bookmarkLine = () => {
+    const anchorEl = document.getElementById(currentAnchor);
+    if (!anchorEl) return;
+    saveBookmark({
+      book,
+      chapter,
+      chapterTitle,
+      chapterLabel,
+      anchor: currentAnchor,
+      section: currentSection,
+      snippet: cutWords(anchorEl.textContent ?? "", 160),
+      pct,
+      at: Date.now(),
+    });
+    setBookmarked(true);
+  };
 
   return (
     <>
@@ -177,6 +203,12 @@ export function ReaderTracker({ book, chapter, chapterTitle, chapterLabel, outli
           </div>
         </div>
       )}
+
+      <div className="fixed right-4 bottom-4 z-40 sm:right-6" role="status" aria-live="polite">
+        <Button variant={bookmarked ? "secondary" : "ghost"} size="sm" icon={bookmarked ? <Check /> : <Bookmark />} onClick={bookmarkLine}>
+          {bookmarked ? "Bookmarked" : "Bookmark at this line"}
+        </Button>
+      </div>
     </>
   );
 }

@@ -4,6 +4,7 @@ import { MorphHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SilkHero } from "@/components/silk-hero";
 import { ContinueCard } from "@/components/continue-card";
+import { ResetDataButton } from "@/components/reset-data";
 import { BookStatus } from "@/components/book-progress";
 import { getBooks } from "@/lib/content";
 import { SHELF, countable } from "@/lib/books";
@@ -98,6 +99,10 @@ export default async function Home() {
             ))}
           </dl>
         </section>
+
+        <div className="mt-16 flex justify-center">
+          <ResetDataButton />
+        </div>
       </main>
       <SiteFooter />
     </>

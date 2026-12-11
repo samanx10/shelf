@@ -24,10 +24,11 @@ export type ProgressState = {
   last: Record<string, Position>; // per book
   recent: Position[]; // newest first, one per chapter
   chapters: Record<string, ChapterProgress>; // "book/chapter"
+  bookmark: Position | null;
 };
 
 const KEY = "shelf:v1";
-const EMPTY: ProgressState = { v: 1, last: {}, recent: [], chapters: {} };
+const EMPTY: ProgressState = { v: 1, last: {}, recent: [], chapters: {}, bookmark: null };
 
 let cached: ProgressState | null = null;
 const listeners = new Set<() => void>();
@@ -37,7 +38,7 @@ function read(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
     const parsed = raw ? (JSON.parse(raw) as ProgressState) : null;
-    cached = parsed && parsed.v === 1 ? parsed : EMPTY;
+    cached = parsed && parsed.v === 1 ? { ...parsed, bookmark: parsed.bookmark ?? null } : EMPTY;
   } catch {
     cached = EMPTY;
   }
@@ -89,6 +90,47 @@ export function savePosition(pos: Position) {
     recent: [pos, ...s.recent.filter((r) => !(r.book === pos.book && r.chapter === pos.chapter))].slice(0, 8),
     // Reaching the end of a chapter marks it finished (it can be undone on the page).
     chapters: { ...s.chapters, [key]: { pct, done: prev?.done || pct >= 0.98, at: pos.at } },
+  });
+}
+
+export function saveBookmark(pos: Position) {
+  write({ ...read(), bookmark: pos });
+}
+
+export async function resetSiteData() {
+  cached = EMPTY;
+  listeners.forEach((l) => l());
+
+  try {
+    localStorage.clear();
+    sessionStorage.clear();
+  } catch {
+    // Storage can be unavailable in private browsing or a restricted iframe.
+  }
+
+  if (typeof indexedDB !== "undefined" && indexedDB.databases) {
+    const databases = await indexedDB.databases();
+    await Promise.all(
+      databases
+        .filter((database): database is IDBDatabaseInfo & { name: string } => Boolean(database.name))
+        .map(({ name }) => new Promise<void>((resolve) => {
+          const request = indexedDB.deleteDatabase(name);
+          request.onsuccess = request.onerror = request.onblocked = () => resolve();
+        })),
+    );
+  }
+
+  if (typeof caches !== "undefined") {
+    await Promise.all((await caches.keys()).map((key) => caches.delete(key)));
+  }
+
+  if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+    await Promise.all((await navigator.serviceWorker.getRegistrations()).map((registration) => registration.unregister()));
+  }
+
+  document.cookie.split(";").forEach((cookie) => {
+    const name = cookie.split("=")[0]?.trim();
+    if (name) document.cookie = `${name}=; Max-Age=0; path=/`;
   });
 }
 
