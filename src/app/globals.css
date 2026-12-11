@@ -854,3 +854,16 @@ html.paper:not(.dark) .chapter-opener::before { opacity: 0.35; }
 .check-draw path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: check-draw 520ms 80ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
 @keyframes check-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .check-draw path { animation: none; stroke-dashoffset: 0; } }
+
+/* ---------- Recall deck ---------- */
+.recall-card {
+  border-radius: 20px; border: 1px solid var(--sk-border); background: var(--sk-raised);
+  box-shadow: var(--sk-shadow-raised);
+}
+.recall #recall, .recall { scroll-margin-top: 7.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .recall-enter { animation: recall-in 260ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .recall-answer { animation: recall-answer 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+}
+@keyframes recall-in { from { opacity: 0; transform: translateY(6px) scale(0.985); } }
+@keyframes recall-answer { from { opacity: 0; transform: translateY(-4px); } }

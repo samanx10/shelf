@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowRight, Bookmark, History, RotateCcw, Search } from "lucide-react";
+import { ArrowRight, Bookmark, History, Layers, RotateCcw, Search } from "lucide-react";
 import { Button } from "@/components/skins/button-depth";
 import { ResetDataButton } from "@/components/reset-data";
 import { Progress } from "@/components/skins/progress-depth";
-import { lastAnywhere, timeAgo, timeLeft, useProgress } from "@/lib/progress";
+import { dueReviews, lastAnywhere, timeAgo, timeLeft, useProgress } from "@/lib/progress";
 import { SHELF } from "@/lib/books";
 import { openPalette } from "./search/command-palette";
 
@@ -97,5 +97,41 @@ export function HeroActions({ book, first }: { book: string; first: string }) {
         </Button>
       </div>
     </div>
+  );
+}
+
+/**
+ * Home: recall cards that are due again. A small, specific reason to come back today:
+ * the books teach spaced review, so the site keeps the schedule.
+ */
+export function DueReviews({ titles }: { titles: Record<string, { name: string; hue: string }> }) {
+  const s = useProgress();
+  const due = dueReviews(s).filter((d) => titles[`${d.book}/${d.chapter}`]);
+  if (!due.length) return null;
+  const total = due.reduce((n, d) => n + d.count, 0);
+  const first = due[0];
+  const t = titles[`${first.book}/${first.chapter}`];
+  return (
+    <section
+      aria-label="Recall cards due"
+      data-hue={t.hue}
+      className="mt-4 flex flex-col gap-3 rounded-[20px] border border-sk-border bg-sk-surface p-4 shadow-sk-card sm:flex-row sm:items-center sm:px-6"
+    >
+      <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-sk-accent-subtle text-sk-accent-text">
+        <Layers className="size-5" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold">
+          {total} recall {total === 1 ? "card is" : "cards are"} due
+        </p>
+        <p className="truncate text-sm text-sk-muted">
+          {t.name}
+          {due.length > 1 && `, and ${due.length - 1} more ${due.length === 2 ? "chapter" : "chapters"}`}
+        </p>
+      </div>
+      <Button variant="secondary" href={`/${first.book}/${first.chapter}/#recall`} iconRight={<ArrowRight />}>
+        Review now
+      </Button>
+    </section>
   );
 }

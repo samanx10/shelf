@@ -26,7 +26,11 @@ export type ProgressState = {
   recent: Position[]; // newest first, one per chapter
   chapters: Record<string, ChapterProgress>; // "book/chapter"
   bookmark: Position | null;
+  /** Recall-card reviews, "book/chapter#i": Leitner box and when it is next due. */
+  cards?: Record<string, CardReview>;
 };
+
+export type CardReview = { box: number; due: number };
 
 const KEY = "shelf:v1";
 const EMPTY: ProgressState = { v: 1, last: {}, recent: [], chapters: {}, bookmark: null };
@@ -144,6 +148,35 @@ export function setChapterDone(book: string, chapter: string, done: boolean) {
   const key = `${book}/${chapter}`;
   const prev = s.chapters[key] ?? { pct: 0, done: false, at: Date.now() };
   write({ ...s, chapters: { ...s.chapters, [key]: { ...prev, done, at: Date.now() } } });
+}
+
+const DAY = 86_400_000;
+/** Days until a card returns, by box: knowing it again and again pushes it further out. */
+const INTERVALS = [1, 3, 7, 21, 60];
+
+/** Records an answer to a recall card and schedules its next review. */
+export function rateCard(book: string, chapter: string, i: number, knew: boolean) {
+  const s = read();
+  const key = `${book}/${chapter}#${i}`;
+  const prev = s.cards?.[key];
+  const box = knew ? Math.min((prev?.box ?? -1) + 1, INTERVALS.length - 1) : 0;
+  const due = Date.now() + (knew ? INTERVALS[box] : 1) * DAY;
+  write({ ...s, cards: { ...s.cards, [key]: { box, due } } });
+}
+
+/** Chapters with recall cards due now, most overdue first. */
+export function dueReviews(s: ProgressState, now = Date.now()): { book: string; chapter: string; count: number }[] {
+  const by = new Map<string, { book: string; chapter: string; count: number; oldest: number }>();
+  for (const [key, r] of Object.entries(s.cards ?? {})) {
+    if (r.due > now) continue;
+    const [path] = key.split("#");
+    const [book, chapter] = path.split("/");
+    const g = by.get(path) ?? { book, chapter, count: 0, oldest: r.due };
+    g.count++;
+    g.oldest = Math.min(g.oldest, r.due);
+    by.set(path, g);
+  }
+  return [...by.values()].sort((a, b) => a.oldest - b.oldest).map(({ book, chapter, count }) => ({ book, chapter, count }));
 }
 
 export function lastAnywhere(s: ProgressState): Position | null {

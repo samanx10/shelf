@@ -1,56 +1,109 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { Eye, LayoutGrid, Layers, RotateCcw } from "lucide-react";
 import { Button } from "@/components/skins/button-depth";
+import { rateCard, useProgress } from "@/lib/progress";
+import { useBookSlug } from "./book-context";
 
-// Retrieval practice: answer in your head first, then flip.
-export function RecallCards({ cards }: { cards: { q: string; a: string }[] }) {
-  const [flipped, setFlipped] = useState<Set<number>>(new Set());
-  const toggle = (i: number) =>
-    setFlipped((s) => {
-      const n = new Set(s);
-      if (n.has(i)) n.delete(i);
-      else n.add(i);
-      return n;
-    });
+type Card = { q: string; a: string };
+
+/**
+ * Retrieval practice as a deck: one question at a time, answer in your head, reveal, then say
+ * whether you knew it. Answers schedule each card's next review (see dueReviews on the home page).
+ */
+export function RecallCards({ cards }: { cards: Card[] }) {
+  const book = useBookSlug();
+  const chapter = usePathname().split("/").filter(Boolean)[1] ?? "";
+  const progress = useProgress();
+  const [mode, setMode] = useState<"deck" | "list">("deck");
+  const [i, setI] = useState(0);
+  const [shown, setShown] = useState(false);
+  const [knew, setKnew] = useState(0);
+
+  const done = i >= cards.length;
+  const answer = (k: boolean) => {
+    rateCard(book, chapter, i, k);
+    if (k) setKnew((n) => n + 1);
+    setShown(false);
+    setI((n) => n + 1);
+  };
+  const restart = () => {
+    setI(0);
+    setKnew(0);
+    setShown(false);
+  };
+  const reviewed = cards.filter((_, n) => progress.cards?.[`${book}/${chapter}#${n}`]).length;
 
   return (
-    <div className="my-8 font-sans">
-      <div className="mb-3 flex min-h-8 items-center justify-between gap-4 text-sm text-sk-muted">
-        <span>
-          Answer in your head, then tap to check · {flipped.size} of {cards.length} revealed
-        </span>
-        {flipped.size > 0 && (
-          <Button variant="ghost" size="sm" icon={<RotateCcw />} onClick={() => setFlipped(new Set())}>
-            Reset
+    <div id="recall" className="recall my-10 font-sans">
+      <div className="mb-4 flex items-center justify-between gap-4 text-sm text-sk-muted">
+        <span>{mode === "deck" ? "Answer in your head first, then check." : `${cards.length} cards`}</span>
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={mode === "deck" ? <LayoutGrid /> : <Layers />}
+          onClick={() => setMode((m) => (m === "deck" ? "list" : "deck"))}
+        >
+          {mode === "deck" ? "See all" : "Practise"}
+        </Button>
+      </div>
+
+      {mode === "list" ? (
+        <dl className="divide-y divide-sk-hairline rounded-[16px] border border-sk-border bg-sk-surface shadow-sk-card">
+          {cards.map((c, n) => (
+            <div key={n} className="p-4 sm:p-5">
+              <dt className="text-base font-medium text-sk-ink">{c.q}</dt>
+              <dd className="mt-1.5 text-base text-sk-muted">{c.a}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : done ? (
+        <div className="recall-card grid place-items-center gap-3 p-8 text-center" aria-live="polite">
+          <p className="text-[22px] font-semibold tracking-tight">
+            You knew {knew} of {cards.length}
+          </p>
+          <p className="max-w-sm text-sm text-sk-muted">
+            {knew === cards.length
+              ? "Each card comes back in a few days, when it is about to fade."
+              : "The ones you missed come back tomorrow. Recalling them then is what makes them stick."}
+          </p>
+          <Button variant="secondary" size="sm" icon={<RotateCcw />} onClick={restart} className="mt-2">
+            Go again
           </Button>
-        )}
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2">
-        {cards.map((c, i) => {
-          const on = flipped.has(i);
-          return (
-            <button
-              key={i}
-              type="button"
-              onClick={() => toggle(i)}
-              aria-expanded={on}
-              className={`flex min-h-32 flex-col items-start justify-start rounded-[16px] border p-4 text-left shadow-sk-card transition-colors ${
-                on ? "border-sk-accent-border bg-sk-accent-subtle/60" : "border-sk-border bg-sk-surface hover:border-sk-accent-border"
-              }`}
-            >
-              <span className="eyebrow">Card {i + 1}</span>
-              <span className="mt-2 text-base leading-snug font-medium text-sk-ink">{c.q}</span>
-              {on ? (
-                <span className="mt-3 w-full border-t border-sk-border pt-3 text-base leading-snug text-sk-accent-subtle-fg">{c.a}</span>
+        </div>
+      ) : (
+        <div className="relative">
+          {/* The rest of the deck, peeking out underneath. */}
+          {cards.length - i > 1 && <div aria-hidden className="recall-card absolute inset-x-3 -bottom-2 h-full opacity-60" />}
+          {cards.length - i > 2 && <div aria-hidden className="recall-card absolute inset-x-6 -bottom-4 h-full opacity-30" />}
+          <div key={i} className="recall-card recall-enter relative flex min-h-56 flex-col p-5 sm:p-7" aria-live="polite">
+            <p className="text-xs font-medium text-sk-muted tabular-nums">
+              Card {i + 1} of {cards.length}
+            </p>
+            <p className="mt-3 text-[20px] leading-snug font-semibold tracking-tight text-balance sm:text-[22px]">{cards[i].q}</p>
+            {shown && <p className="recall-answer mt-4 border-t border-sk-hairline pt-4 font-serif text-[17px] leading-relaxed text-sk-ink">{cards[i].a}</p>}
+            <div className="mt-auto flex flex-wrap items-center gap-2 pt-6">
+              {shown ? (
+                <>
+                  <Button size="sm" onClick={() => answer(true)}>
+                    Knew it
+                  </Button>
+                  <Button variant="secondary" size="sm" onClick={() => answer(false)}>
+                    Not yet
+                  </Button>
+                </>
               ) : (
-                <span className="mt-auto pt-3 text-sm text-sk-muted">Tap to reveal the answer</span>
+                <Button variant="secondary" size="sm" icon={<Eye />} onClick={() => setShown(true)}>
+                  Show answer
+                </Button>
               )}
-            </button>
-          );
-        })}
-      </div>
+              {reviewed > 0 && i === 0 && !shown && <span className="ml-auto text-xs text-sk-muted">Reviewed before: {reviewed} of {cards.length}</span>}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

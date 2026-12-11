@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { MorphHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SilkHero } from "@/components/silk-hero";
-import { ContinueCard } from "@/components/continue-card";
+import { ContinueCard, DueReviews } from "@/components/continue-card";
 import { BookStatus } from "@/components/book-progress";
 import { getBooks } from "@/lib/content";
 import { SHELF, countable } from "@/lib/books";
@@ -18,6 +18,12 @@ import { aboutHours } from "@/lib/text";
  */
 export default async function Home() {
   const books = await getBooks();
+  // Names for "recall cards due", keyed "book/chapter".
+  const titles: Record<string, { name: string; hue: string }> = {};
+  for (const b of books) {
+    const hue = SHELF.find((s) => s.slug === b.slug)!.hue;
+    for (const c of b.chapters) titles[`${b.slug}/${c.slug}`] = { name: c.label ? `${c.label}: ${c.title}` : c.title, hue };
+  }
 
   return (
     <>
@@ -35,6 +41,7 @@ export default async function Home() {
 
       <main id="content" className="relative z-10 mx-auto -mt-14 max-w-6xl px-4 pb-24 sm:px-6">
         <ContinueCard />
+        <DueReviews titles={titles} />
 
         <section aria-labelledby="books-heading" className="mt-10 first:mt-0">
           <h2 id="books-heading" className="sr-only">
