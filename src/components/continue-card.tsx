@@ -2,6 +2,7 @@
 
 import { ArrowRight, Bookmark, History, RotateCcw, Search } from "lucide-react";
 import { Button } from "@/components/skins/button-depth";
+import { ResetDataButton } from "@/components/reset-data";
 import { Progress } from "@/components/skins/progress-depth";
 import { lastAnywhere, timeAgo, useProgress } from "@/lib/progress";
 import { SHELF } from "@/lib/books";
@@ -36,13 +37,16 @@ export function ContinueCard() {
         </p>
         <Progress value={pct} label={`${pct}% through this ${entry?.unit ?? "chapter"}`} showValue={false} className="mt-4 w-full max-w-xs" />
       </div>
-      <div className="flex shrink-0 flex-col-reverse gap-2 sm:flex-row sm:items-center">
-        <Button variant="ghost" icon={<Search />} onClick={() => openPalette()}>
-          Somewhere else
-        </Button>
-        <Button href={href} size="lg" iconRight={<ArrowRight />}>
-          {bookmarked ? "Continue from bookmark" : "Continue reading"}
-        </Button>
+      <div className="flex shrink-0 flex-col items-end gap-3">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
+          <Button variant="ghost" icon={<Search />} onClick={() => openPalette()}>
+            Somewhere else
+          </Button>
+          <Button href={href} size="lg" iconRight={<ArrowRight />}>
+            {bookmarked ? "Continue from bookmark" : "Continue reading"}
+          </Button>
+        </div>
+        <ResetDataButton compact />
       </div>
     </section>
   );

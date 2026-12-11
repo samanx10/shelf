@@ -97,6 +97,10 @@ export function saveBookmark(pos: Position) {
   write({ ...read(), bookmark: pos });
 }
 
+export function clearBookmark() {
+  write({ ...read(), bookmark: null });
+}
+
 export async function resetSiteData() {
   cached = EMPTY;
   listeners.forEach((l) => l());

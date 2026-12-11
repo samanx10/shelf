@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Library } from "lucide-react";
 import { SHELF } from "@/lib/books";
+import { ResetDataButton } from "@/components/reset-data";
 
 export function SiteFooter({ wide = false }: { wide?: boolean }) {
   return (
@@ -11,6 +12,9 @@ export function SiteFooter({ wide = false }: { wide?: boolean }) {
             <Library className="size-5" aria-hidden /> Shelf
           </Link>
           <p className="mt-2 max-w-xs text-sk-muted">Free, visual books. No account; your progress stays in this browser.</p>
+          <div className="mt-8">
+            <ResetDataButton />
+          </div>
         </div>
         <nav aria-label="Books">
           <p className="font-medium text-sk-ink">Books</p>
