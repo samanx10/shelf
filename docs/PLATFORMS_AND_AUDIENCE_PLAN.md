@@ -1,7 +1,7 @@
 # Plan: every OS, every reader
 
 Plan for the Envoy Gateway book (*From Zero to Envoy Gateway Contributor*) and the Shelf site. Written
-2026-12-12. Status: **approved 2026-12-12; Phases 0 to 2 done; Phase 3 written, end-to-end run pending** (see Phase 3 notes).
+2026-12-12. Status: **Phases 0 to 5 done 2026-12-12; ready to ship** (Phase 6: deploy).
 
 Decisions (2026-12-12): Windows means **WSL 2 only**. Linux covers **Debian, Ubuntu and Fedora**. The audience
 pass covers **this book only**, not *How to Think in the AI Era*.
@@ -234,3 +234,14 @@ container); Windows on the Windows PC with WSL 2.
 - For Phase 4: Days 7 and 9 still use `~/inCoding/oss/...` paths. Standardize on `~/src/gateway` and
   `~/src/gateway-api`, which the setup chapter clones. "How the book is built" in the front matter is
   author-only (Phase 5).
+
+## Phases 4 and 5 notes (2026-12-12)
+
+- Phase 4: every lab prerequisite points to *Set up your machine*; "your Mac" wording generalized; Day 1 adds
+  `ss -tn`; `sed -i ''` became `sed -i.bak` (tested on GNU and BSD); `bin/darwin/arm64/egctl` became
+  `bin/$(go env GOOS)/$(go env GOARCH)/egctl`; Days 7 and 9 use `~/src/...`. Platform lint: 0 (was 38).
+- End to end on Windows 11 + WSL 2 (Ubuntu 26.04) + Docker Desktop 29.9.2: hello-world, kind cluster, nginx
+  rollout, port-forward and curl all passed. Native Linux and Fedora remain untested on real systems.
+- Phase 5: SPEC reader and lab rule generalized; "Who this book is for" with four routes; six TypeScript-only
+  analogies rewritten language-neutral; Day 5 persona line neutral; "How the book is built" (author-only, with a
+  personal path) became "When the book and the project disagree". No built page contains `~/inCoding`.

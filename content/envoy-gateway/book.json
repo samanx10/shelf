@@ -55,7 +55,7 @@
    "blurb": "The developer workflow, the community's rules and a first real contribution, end to end."
   }
  ],
- "words": 120769,
+ "words": 120965,
  "chapters": [
   {
    "slug": "00-how-to-use-this-book",
@@ -65,10 +65,15 @@
    "label": "",
    "title": "How to use this book",
    "fullTitle": "How to use this book",
-   "words": 1834,
-   "minutes": 8,
+   "words": 1957,
+   "minutes": 9,
    "part": null,
    "outline": [
+    {
+     "id": "who-this-book-is-for",
+     "text": "Who this book is for",
+     "level": 2
+    },
     {
      "id": "the-15-day-plan",
      "text": "The 15-day plan",
@@ -90,8 +95,8 @@
      "level": 2
     },
     {
-     "id": "how-the-book-is-built",
-     "text": "How the book is built",
+     "id": "when-the-book-and-the-project-disagree",
+     "text": "When the book and the project disagree",
      "level": 2
     }
    ]
@@ -474,7 +479,7 @@
    "label": "Day 5",
    "title": "Containers and Kubernetes Basics",
    "fullTitle": "Day 5 - Containers and Kubernetes Basics",
-   "words": 7223,
+   "words": 7232,
    "minutes": 31,
    "part": "Part III · Kubernetes",
    "outline": [
@@ -795,7 +800,7 @@
    "label": "Day 9",
    "title": "Gateway API in Depth",
    "fullTitle": "Day 9 - Gateway API in Depth",
-   "words": 7767,
+   "words": 7793,
    "minutes": 34,
    "part": "Part IV · Gateway API",
    "outline": [
@@ -884,7 +889,7 @@
    "label": "Day 10",
    "title": "Envoy Gateway: overview and first install",
    "fullTitle": "Day 10 - Envoy Gateway: overview and first install",
-   "words": 7417,
+   "words": 7424,
    "minutes": 32,
    "part": "Part V · Envoy Gateway",
    "outline": [
@@ -963,7 +968,7 @@
    "label": "Day 11",
    "title": "Envoy Gateway extension APIs",
    "fullTitle": "Day 11 - Envoy Gateway extension APIs",
-   "words": 8223,
+   "words": 8242,
    "minutes": 36,
    "part": "Part V · Envoy Gateway",
    "outline": [
@@ -1042,7 +1047,7 @@
    "label": "Day 12",
    "title": "Codebase tour: following one HTTPRoute through the code",
    "fullTitle": "Day 12 - Codebase tour: following one HTTPRoute through the code",
-   "words": 7618,
+   "words": 7627,
    "minutes": 33,
    "part": "Part V · Envoy Gateway",
    "outline": [
@@ -1111,7 +1116,7 @@
    "label": "Day 13",
    "title": "The developer workflow: build, test, regenerate, run",
    "fullTitle": "Day 13 - The developer workflow: build, test, regenerate, run",
-   "words": 8135,
+   "words": 8138,
    "minutes": 35,
    "part": "Part VI · Contributing",
    "outline": [
