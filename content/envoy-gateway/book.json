@@ -55,7 +55,7 @@
    "blurb": "The developer workflow, the community's rules and a first real contribution, end to end."
   }
  ],
- "words": 120606,
+ "words": 120769,
  "chapters": [
   {
    "slug": "00-how-to-use-this-book",
@@ -163,7 +163,7 @@
    "label": "Day 1",
    "title": "How a Request Travels",
    "fullTitle": "Day 1 - How a Request Travels",
-   "words": 7840,
+   "words": 7871,
    "minutes": 34,
    "part": "Part I · Foundations",
    "outline": [
@@ -257,7 +257,7 @@
    "label": "Day 2",
    "title": "HTTP in Depth and the Middlemen",
    "fullTitle": "Day 2 - HTTP in Depth and the Middlemen",
-   "words": 7725,
+   "words": 7713,
    "minutes": 34,
    "part": "Part I · Foundations",
    "outline": [
@@ -326,7 +326,7 @@
    "label": "Day 3",
    "title": "Envoy Architecture",
    "fullTitle": "Day 3 - Envoy Architecture",
-   "words": 8000,
+   "words": 8011,
    "minutes": 35,
    "part": "Part II · Envoy",
    "outline": [
@@ -395,7 +395,7 @@
    "label": "Day 4",
    "title": "Dynamic Envoy: xDS and Traffic Features",
    "fullTitle": "Day 4 - Dynamic Envoy: xDS and Traffic Features",
-   "words": 7658,
+   "words": 7656,
    "minutes": 33,
    "part": "Part II · Envoy",
    "outline": [
@@ -474,7 +474,7 @@
    "label": "Day 5",
    "title": "Containers and Kubernetes Basics",
    "fullTitle": "Day 5 - Containers and Kubernetes Basics",
-   "words": 7219,
+   "words": 7223,
    "minutes": 31,
    "part": "Part III · Kubernetes",
    "outline": [
@@ -553,7 +553,7 @@
    "label": "Day 6",
    "title": "Kubernetes Networking and RBAC",
    "fullTitle": "Day 6 - Kubernetes Networking and RBAC",
-   "words": 8290,
+   "words": 8304,
    "minutes": 36,
    "part": "Part III · Kubernetes",
    "outline": [
@@ -622,7 +622,7 @@
    "label": "Day 7",
    "title": "Extending Kubernetes: CRDs and Controllers",
    "fullTitle": "Day 7 - Extending Kubernetes: CRDs and Controllers",
-   "words": 7980,
+   "words": 7979,
    "minutes": 35,
    "part": "Part III · Kubernetes",
    "outline": [
@@ -795,7 +795,7 @@
    "label": "Day 9",
    "title": "Gateway API in Depth",
    "fullTitle": "Day 9 - Gateway API in Depth",
-   "words": 7759,
+   "words": 7767,
    "minutes": 34,
    "part": "Part IV · Gateway API",
    "outline": [
@@ -884,7 +884,7 @@
    "label": "Day 10",
    "title": "Envoy Gateway: overview and first install",
    "fullTitle": "Day 10 - Envoy Gateway: overview and first install",
-   "words": 7422,
+   "words": 7417,
    "minutes": 32,
    "part": "Part V · Envoy Gateway",
    "outline": [
@@ -963,7 +963,7 @@
    "label": "Day 11",
    "title": "Envoy Gateway extension APIs",
    "fullTitle": "Day 11 - Envoy Gateway extension APIs",
-   "words": 8220,
+   "words": 8223,
    "minutes": 36,
    "part": "Part V · Envoy Gateway",
    "outline": [
@@ -1042,7 +1042,7 @@
    "label": "Day 12",
    "title": "Codebase tour: following one HTTPRoute through the code",
    "fullTitle": "Day 12 - Codebase tour: following one HTTPRoute through the code",
-   "words": 7606,
+   "words": 7618,
    "minutes": 33,
    "part": "Part V · Envoy Gateway",
    "outline": [
@@ -1111,7 +1111,7 @@
    "label": "Day 13",
    "title": "The developer workflow: build, test, regenerate, run",
    "fullTitle": "Day 13 - The developer workflow: build, test, regenerate, run",
-   "words": 8060,
+   "words": 8135,
    "minutes": 35,
    "part": "Part VI · Contributing",
    "outline": [
@@ -1205,7 +1205,7 @@
    "label": "Day 14",
    "title": "Contributing to Envoy Gateway and Gateway API",
    "fullTitle": "Day 14 - Contributing to Envoy Gateway and Gateway API",
-   "words": 7165,
+   "words": 7174,
    "minutes": 31,
    "part": "Part VI · Contributing",
    "outline": [
@@ -1309,7 +1309,7 @@
    "label": "Day 15",
    "title": "Capstone: one real PR end to end, and the road ahead",
    "fullTitle": "Day 15 - Capstone: one real PR end to end, and the road ahead",
-   "words": 8420,
+   "words": 8436,
    "minutes": 37,
    "part": "Part VI · Contributing",
    "outline": [
