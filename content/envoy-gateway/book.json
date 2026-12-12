@@ -55,7 +55,7 @@
    "blurb": "The developer workflow, the community's rules and a first real contribution, end to end."
   }
  ],
- "words": 118908,
+ "words": 120606,
  "chapters": [
   {
    "slug": "00-how-to-use-this-book",
@@ -65,7 +65,7 @@
    "label": "",
    "title": "How to use this book",
    "fullTitle": "How to use this book",
-   "words": 1937,
+   "words": 1834,
    "minutes": 8,
    "part": null,
    "outline": [
@@ -75,8 +75,8 @@
      "level": 2
     },
     {
-     "id": "before-day-1-set-up-your-mac",
-     "text": "Before Day 1: set up your Mac",
+     "id": "before-day-3-set-up-your-machine",
+     "text": "Before Day 3: set up your machine",
      "level": 2
     },
     {
@@ -97,8 +97,67 @@
    ]
   },
   {
-   "slug": "day01-how-a-request-travels",
+   "slug": "00-set-up-your-machine",
    "order": 1,
+   "kind": "front",
+   "num": null,
+   "label": "",
+   "title": "Set up your machine",
+   "fullTitle": "Set up your machine",
+   "words": 1801,
+   "minutes": 8,
+   "part": null,
+   "outline": [
+    {
+     "id": "what-you-will-install",
+     "text": "What you will install",
+     "level": 2
+    },
+    {
+     "id": "windows-only-install-wsl-2-and-ubuntu",
+     "text": "Windows only: install WSL 2 and Ubuntu",
+     "level": 2
+    },
+    {
+     "id": "step-1-docker",
+     "text": "Step 1: Docker",
+     "level": 2
+    },
+    {
+     "id": "step-2-everyday-command-line-tools",
+     "text": "Step 2: everyday command-line tools",
+     "level": 2
+    },
+    {
+     "id": "step-3-kubernetes-tools",
+     "text": "Step 3: Kubernetes tools",
+     "level": 2
+    },
+    {
+     "id": "step-4-go",
+     "text": "Step 4: Go",
+     "level": 2
+    },
+    {
+     "id": "step-5-get-the-code",
+     "text": "Step 5: get the code",
+     "level": 2
+    },
+    {
+     "id": "check-everything",
+     "text": "Check everything",
+     "level": 2
+    },
+    {
+     "id": "when-something-goes-wrong",
+     "text": "When something goes wrong",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day01-how-a-request-travels",
+   "order": 2,
    "kind": "chapter",
    "num": 1,
    "label": "Day 1",
@@ -192,7 +251,7 @@
   },
   {
    "slug": "day02-http-and-the-middlemen",
-   "order": 2,
+   "order": 3,
    "kind": "chapter",
    "num": 2,
    "label": "Day 2",
@@ -261,7 +320,7 @@
   },
   {
    "slug": "day03-envoy-architecture",
-   "order": 3,
+   "order": 4,
    "kind": "chapter",
    "num": 3,
    "label": "Day 3",
@@ -330,7 +389,7 @@
   },
   {
    "slug": "day04-dynamic-envoy-xds",
-   "order": 4,
+   "order": 5,
    "kind": "chapter",
    "num": 4,
    "label": "Day 4",
@@ -409,7 +468,7 @@
   },
   {
    "slug": "day05-kubernetes-basics",
-   "order": 5,
+   "order": 6,
    "kind": "chapter",
    "num": 5,
    "label": "Day 5",
@@ -488,7 +547,7 @@
   },
   {
    "slug": "day06-kubernetes-networking-rbac",
-   "order": 6,
+   "order": 7,
    "kind": "chapter",
    "num": 6,
    "label": "Day 6",
@@ -557,7 +616,7 @@
   },
   {
    "slug": "day07-extending-kubernetes",
-   "order": 7,
+   "order": 8,
    "kind": "chapter",
    "num": 7,
    "label": "Day 7",
@@ -641,7 +700,7 @@
   },
   {
    "slug": "day08-gateway-api-core-model",
-   "order": 8,
+   "order": 9,
    "kind": "chapter",
    "num": 8,
    "label": "Day 8",
@@ -730,7 +789,7 @@
   },
   {
    "slug": "day09-gateway-api-in-depth",
-   "order": 9,
+   "order": 10,
    "kind": "chapter",
    "num": 9,
    "label": "Day 9",
@@ -819,7 +878,7 @@
   },
   {
    "slug": "day10-envoy-gateway-overview",
-   "order": 10,
+   "order": 11,
    "kind": "chapter",
    "num": 10,
    "label": "Day 10",
@@ -898,7 +957,7 @@
   },
   {
    "slug": "day11-envoy-gateway-extension-apis",
-   "order": 11,
+   "order": 12,
    "kind": "chapter",
    "num": 11,
    "label": "Day 11",
@@ -977,7 +1036,7 @@
   },
   {
    "slug": "day12-codebase-tour",
-   "order": 12,
+   "order": 13,
    "kind": "chapter",
    "num": 12,
    "label": "Day 12",
@@ -1046,7 +1105,7 @@
   },
   {
    "slug": "day13-developer-workflow",
-   "order": 13,
+   "order": 14,
    "kind": "chapter",
    "num": 13,
    "label": "Day 13",
@@ -1140,7 +1199,7 @@
   },
   {
    "slug": "day14-contributing",
-   "order": 14,
+   "order": 15,
    "kind": "chapter",
    "num": 14,
    "label": "Day 14",
@@ -1244,7 +1303,7 @@
   },
   {
    "slug": "day15-capstone",
-   "order": 15,
+   "order": 16,
    "kind": "chapter",
    "num": 15,
    "label": "Day 15",

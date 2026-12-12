@@ -1,7 +1,7 @@
 # Plan: every OS, every reader
 
 Plan for the Envoy Gateway book (*From Zero to Envoy Gateway Contributor*) and the Shelf site. Written
-2026-12-12. Status: **approved 2026-12-12; Phases 0, 1 and 2 done** (engine and site; content phases next).
+2026-12-12. Status: **approved 2026-12-12; Phases 0 to 2 done; Phase 3 written, end-to-end run pending** (see Phase 3 notes).
 
 Decisions (2026-12-12): Windows means **WSL 2 only**. Linux covers **Debian, Ubuntu and Fedora**. The audience
 pass covers **this book only**, not *How to Think in the AI Era*.
@@ -219,3 +219,18 @@ container); Windows on the Windows PC with WSL 2.
 1. Windows: WSL 2 only, no native PowerShell track.
 2. Linux: Debian, Ubuntu and Fedora (Fedora tested in a Fedora VM or container where kind is not needed).
 3. *How to Think in the AI Era*: out of scope.
+
+## Phase 3 notes (2026-12-12)
+
+- New chapter `content/00-set-up-your-machine.md`. The front matter's "Before Day 1: set up your Mac" became a
+  short pointer to it, and lost the personal `~/inCoding/oss/gateway` path.
+- Tested: every Linux command, run in Ubuntu 26.04 on WSL 2 into a temp folder (kind v0.33.0, kubectl v1.37.4,
+  helm v4.3.3, egctl v1.10.1 and Go 1.27.5 all installed and ran; the apt names resolve; Docker's script passes a
+  dry run). The check block ran on macOS. Homebrew formula and cask names and Fedora package names were checked
+  against their indexes.
+- Not tested yet: a real Docker Engine install and a kind cluster on Linux, Fedora on a real Fedora system, and
+  the Windows path (Docker Desktop plus WSL integration) end to end. These need Docker running (Mac or Windows)
+  or a VM.
+- For Phase 4: Days 7 and 9 still use `~/inCoding/oss/...` paths. Standardize on `~/src/gateway` and
+  `~/src/gateway-api`, which the setup chapter clones. "How the book is built" in the front matter is
+  author-only (Phase 5).
