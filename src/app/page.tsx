@@ -14,7 +14,7 @@ import { aboutHours } from "@/lib/text";
  * Reading order of the page, by weight:
  *   1. the headline on the silk
  *   2. Continue (returning readers only), the one filled button on the page
- *   3. the two books, quiet rows where the title leads and colour lives only on the small cover
+ *   3. the books, quiet rows where the title leads and colour lives only on the small cover
  *   4. how it works, plain text
  */
 export default async function Home() {
@@ -40,11 +40,11 @@ export default async function Home() {
               Learn deeply, one visual chapter at a time.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-pretty text-white/70">
-              Two free books, a diagram on every page, and your place saved as
+              Three free books, a diagram on every page, and your place saved as
               you read.
             </p>
           </div>
-          {/* The product itself: both books, standing on the silk. */}
+          {/* The product itself: every book, standing on the silk. */}
           <div className="hero-shelf hidden lg:flex">
             {books.map((b) => {
               const entry = SHELF.find((s) => s.slug === b.slug)!;
@@ -57,8 +57,8 @@ export default async function Home() {
                 >
                   <BookCover
                     title={b.title}
-                    short={entry.short}
-                    motif={b.slug === "envoy-gateway" ? "lanes" : "rings"}
+                    short={entry.cover}
+                    motif={entry.motif}
                     size="lg"
                   />
                 </Link>
@@ -80,7 +80,7 @@ export default async function Home() {
           <h2 id="books-heading" className="sr-only">
             The books
           </h2>
-          <ul className="grid gap-4 md:grid-cols-2">
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {books.map((b) => {
               const entry = SHELF.find((s) => s.slug === b.slug)!;
               const chapters = countable(b.chapters);
@@ -93,8 +93,8 @@ export default async function Home() {
                     {/* The cover: the only colour on the row. */}
                     <BookCover
                       title={b.title}
-                      short={entry.short}
-                      motif={b.slug === "envoy-gateway" ? "lanes" : "rings"}
+                      short={entry.cover}
+                      motif={entry.motif}
                       size="sm"
                     />
 

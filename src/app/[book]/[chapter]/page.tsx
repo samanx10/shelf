@@ -13,7 +13,7 @@ import { ReaderSidebar, SidebarToggle } from "@/components/reader/reader-sidebar
 import { ChapterEnd } from "@/components/reader/chapter-end";
 import { FocusMode, ReaderSettings } from "@/components/reader/reader-settings";
 import { getBook, getChapter } from "@/lib/content";
-import { SHELF, chapterName, countable, shelfEntry } from "@/lib/books";
+import { SHELF, chapterName, countable, nextOnShelf, shelfEntry } from "@/lib/books";
 
 export async function generateStaticParams() {
   const out: { book: string; chapter: string }[] = [];
@@ -44,7 +44,7 @@ export default async function ChapterPage({ params }: PageProps<"/[book]/[chapte
   const idx = book.chapters.findIndex((c) => c.slug === chSlug);
   const prev = book.chapters[idx - 1];
   const next = book.chapters[idx + 1];
-  const other = SHELF.find((b) => b.slug !== slug)!;
+  const other = nextOnShelf(slug);
   const otherBook = next ? null : await getBook(other.slug);
   const sections = chapter.outline.filter((o) => o.level === 2).length;
 

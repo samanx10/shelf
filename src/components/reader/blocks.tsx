@@ -16,8 +16,14 @@ export function Spans({ spans }: { spans: Span[] }) {
         if (s.c) node = <code className="inline-code">{node}</code>;
         if (s.i) node = <em>{node}</em>;
         if (s.b) node = <strong>{node}</strong>;
+        // A site-relative link ("/envoy-gateway/day08-…/") points into another book on the shelf:
+        // it opens in the same tab, like any other page of the site.
         if (s.h)
-          node = (
+          node = s.h.startsWith("/") ? (
+            <a href={s.h} className="book-link">
+              {node}
+            </a>
+          ) : (
             <a href={s.h} target="_blank" rel="noreferrer" className="book-link">
               {node}
             </a>

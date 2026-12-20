@@ -1,0 +1,1406 @@
+{
+ "slug": "kubernetes",
+ "title": "Kubernetes from Zero",
+ "subtitle": "A 15-day visual beginner's guide, from your first container to running real apps with confidence",
+ "author": "15 days, about one hour a day",
+ "chapterLabel": "Day",
+ "theme": "envoy",
+ "parts": [
+  {
+   "label": "Part I",
+   "name": "Containers and clusters",
+   "full": "Part I · Containers and clusters",
+   "lo": 1,
+   "hi": 3,
+   "blurb": "What a container is, why Kubernetes exists, and the Pod: the object everything else is built from."
+  },
+  {
+   "label": "Part II",
+   "name": "Running real apps",
+   "full": "Part II · Running real apps",
+   "lo": 4,
+   "hi": 6,
+   "blurb": "Deployments that heal and roll out, Services that give Pods a stable address, and configuration kept out of images."
+  },
+  {
+   "label": "Part III",
+   "name": "Production habits",
+   "full": "Part III · Production habits",
+   "lo": 7,
+   "hi": 10,
+   "blurb": "Health checks, resources, storage, scheduling and getting traffic in from the outside world."
+  },
+  {
+   "label": "Part IV",
+   "name": "Operating with confidence",
+   "full": "Part IV · Operating with confidence",
+   "lo": 11,
+   "hi": 13,
+   "blurb": "Security basics, packaging with Kustomize and Helm, and a calm, repeatable way to debug anything."
+  },
+  {
+   "label": "Part V",
+   "name": "The next level",
+   "full": "Part V · The next level",
+   "lo": 14,
+   "hi": 15,
+   "blurb": "Extending Kubernetes with your own resources, a capstone app, and a map of where to go next."
+  }
+ ],
+ "words": 103062,
+ "chapters": [
+  {
+   "slug": "00-how-to-use-this-book",
+   "order": 0,
+   "kind": "front",
+   "num": null,
+   "label": "",
+   "title": "How to use this book",
+   "fullTitle": "How to use this book",
+   "words": 1634,
+   "minutes": 7,
+   "part": null,
+   "outline": [
+    {
+     "id": "who-this-book-is-for",
+     "text": "Who this book is for",
+     "level": 2
+    },
+    {
+     "id": "the-15-day-plan",
+     "text": "The 15-day plan",
+     "level": 2
+    },
+    {
+     "id": "before-day-1-set-up-your-machine",
+     "text": "Before Day 1: set up your machine",
+     "level": 2
+    },
+    {
+     "id": "a-sister-book-on-the-same-shelf",
+     "text": "A sister book on the same shelf",
+     "level": 2
+    },
+    {
+     "id": "conventions-used-in-this-book",
+     "text": "Conventions used in this book",
+     "level": 2
+    },
+    {
+     "id": "how-this-book-helps-you-remember",
+     "text": "How this book helps you remember",
+     "level": 2
+    },
+    {
+     "id": "when-the-book-and-kubernetes-disagree",
+     "text": "When the book and Kubernetes disagree",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "00-set-up-your-machine",
+   "order": 1,
+   "kind": "front",
+   "num": null,
+   "label": "",
+   "title": "Set up your machine",
+   "fullTitle": "Set up your machine",
+   "words": 1369,
+   "minutes": 6,
+   "part": null,
+   "outline": [
+    {
+     "id": "what-you-will-install",
+     "text": "What you will install",
+     "level": 2
+    },
+    {
+     "id": "windows-only-install-wsl-2-and-ubuntu",
+     "text": "Windows only: install WSL 2 and Ubuntu",
+     "level": 2
+    },
+    {
+     "id": "step-1-docker",
+     "text": "Step 1: Docker",
+     "level": 2
+    },
+    {
+     "id": "step-2-curl-and-jq",
+     "text": "Step 2: curl and jq",
+     "level": 2
+    },
+    {
+     "id": "step-3-kind-kubectl-and-helm",
+     "text": "Step 3: kind, kubectl and helm",
+     "level": 2
+    },
+    {
+     "id": "check-everything",
+     "text": "Check everything",
+     "level": 2
+    },
+    {
+     "id": "when-something-goes-wrong",
+     "text": "When something goes wrong",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day01-containers-from-scratch",
+   "order": 2,
+   "kind": "chapter",
+   "num": 1,
+   "label": "Day 1",
+   "title": "Containers from Scratch",
+   "fullTitle": "Day 1 - Containers from Scratch",
+   "words": 6452,
+   "minutes": 28,
+   "part": "Part I · Containers and clusters",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-works-on-my-machine-problem",
+     "text": "The \"works on my machine\" problem",
+     "level": 2
+    },
+    {
+     "id": "what-a-container-is",
+     "text": "What a container is",
+     "level": 2
+    },
+    {
+     "id": "under-the-hood-namespaces-and-cgroups",
+     "text": "Under the hood: namespaces and cgroups",
+     "level": 2
+    },
+    {
+     "id": "images-the-template-a-container-starts-from",
+     "text": "Images: the template a container starts from",
+     "level": 2
+    },
+    {
+     "id": "a-dockerfile-line-by-line",
+     "text": "A Dockerfile, line by line",
+     "level": 2
+    },
+    {
+     "id": "running-containers-the-core-commands",
+     "text": "Running containers: the core commands",
+     "level": 2
+    },
+    {
+     "id": "where-the-data-goes",
+     "text": "Where the data goes",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day02-why-kubernetes-first-cluster",
+   "order": 3,
+   "kind": "chapter",
+   "num": 2,
+   "label": "Day 2",
+   "title": "Why Kubernetes, and Your First Cluster",
+   "fullTitle": "Day 2 - Why Kubernetes, and Your First Cluster",
+   "words": 5832,
+   "minutes": 25,
+   "part": "Part I · Containers and clusters",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "from-one-container-to-many",
+     "text": "From one container to many",
+     "level": 2
+    },
+    {
+     "id": "a-short-history",
+     "text": "A short history",
+     "level": 2
+    },
+    {
+     "id": "what-kubernetes-is-and-what-it-is-not",
+     "text": "What Kubernetes is, and what it is not",
+     "level": 2
+    },
+    {
+     "id": "the-big-idea-desired-state",
+     "text": "The big idea: desired state",
+     "level": 2
+    },
+    {
+     "id": "anatomy-of-a-cluster",
+     "text": "Anatomy of a cluster",
+     "level": 2
+    },
+    {
+     "id": "talking-to-a-cluster-kubectl-and-kubeconfig",
+     "text": "Talking to a cluster: kubectl and kubeconfig",
+     "level": 2
+    },
+    {
+     "id": "where-clusters-come-from",
+     "text": "Where clusters come from",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day03-pods-and-yaml",
+   "order": 4,
+   "kind": "chapter",
+   "num": 3,
+   "label": "Day 3",
+   "title": "Pods and YAML",
+   "fullTitle": "Day 3 - Pods and YAML",
+   "words": 6526,
+   "minutes": 28,
+   "part": "Part I · Containers and clusters",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "yaml-in-ten-minutes",
+     "text": "YAML in ten minutes",
+     "level": 2
+    },
+    {
+     "id": "the-shape-of-every-object",
+     "text": "The shape of every object",
+     "level": 2
+    },
+    {
+     "id": "what-a-pod-is",
+     "text": "What a Pod is",
+     "level": 2
+    },
+    {
+     "id": "your-first-pod-manifest",
+     "text": "Your first Pod manifest",
+     "level": 2
+    },
+    {
+     "id": "the-six-everyday-verbs",
+     "text": "The six everyday verbs",
+     "level": 2
+    },
+    {
+     "id": "the-life-of-a-pod",
+     "text": "The life of a Pod",
+     "level": 2
+    },
+    {
+     "id": "several-containers-in-one-pod",
+     "text": "Several containers in one Pod",
+     "level": 2
+    },
+    {
+     "id": "labels-and-annotations",
+     "text": "Labels and annotations",
+     "level": 2
+    },
+    {
+     "id": "why-you-rarely-create-bare-pods",
+     "text": "Why you rarely create bare Pods",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day04-deployments-and-rollouts",
+   "order": 5,
+   "kind": "chapter",
+   "num": 4,
+   "label": "Day 4",
+   "title": "Deployments, ReplicaSets and Rollouts",
+   "fullTitle": "Day 4 - Deployments, ReplicaSets and Rollouts",
+   "words": 6274,
+   "minutes": 27,
+   "part": "Part II · Running real apps",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-a-bare-pod-is-not-enough",
+     "text": "Why a bare Pod is not enough",
+     "level": 2
+    },
+    {
+     "id": "controllers-the-loop-that-heals",
+     "text": "Controllers: the loop that heals",
+     "level": 2
+    },
+    {
+     "id": "replicasets-and-selectors",
+     "text": "ReplicaSets and selectors",
+     "level": 2
+    },
+    {
+     "id": "deployments-versions-on-top-of-replicasets",
+     "text": "Deployments: versions on top of ReplicaSets",
+     "level": 2
+    },
+    {
+     "id": "rolling-updates",
+     "text": "Rolling updates",
+     "level": 2
+    },
+    {
+     "id": "driving-a-rollout-from-kubectl",
+     "text": "Driving a rollout from kubectl",
+     "level": 2
+    },
+    {
+     "id": "revision-history-and-rollback",
+     "text": "Revision history and rollback",
+     "level": 2
+    },
+    {
+     "id": "namespaces",
+     "text": "Namespaces",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day05-services-and-dns",
+   "order": 6,
+   "kind": "chapter",
+   "num": 5,
+   "label": "Day 5",
+   "title": "Services, DNS and Getting Traffic to Pods",
+   "fullTitle": "Day 5 - Services, DNS and Getting Traffic to Pods",
+   "words": 6215,
+   "minutes": 27,
+   "part": "Part II · Running real apps",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-pod-ips-are-not-enough",
+     "text": "Why Pod IPs are not enough",
+     "level": 2
+    },
+    {
+     "id": "services-one-stable-front-door",
+     "text": "Services: one stable front door",
+     "level": 2
+    },
+    {
+     "id": "selectors-and-endpointslices",
+     "text": "Selectors and EndpointSlices",
+     "level": 2
+    },
+    {
+     "id": "cluster-dns-names-instead-of-numbers",
+     "text": "Cluster DNS: names instead of numbers",
+     "level": 2
+    },
+    {
+     "id": "how-a-request-reaches-a-pod",
+     "text": "How a request reaches a Pod",
+     "level": 2
+    },
+    {
+     "id": "service-types-how-far-out-a-service-reaches",
+     "text": "Service types: how far out a Service reaches",
+     "level": 2
+    },
+    {
+     "id": "reaching-a-service-from-your-laptop",
+     "text": "Reaching a Service from your laptop",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day06-configmaps-and-secrets",
+   "order": 7,
+   "kind": "chapter",
+   "num": 6,
+   "label": "Day 6",
+   "title": "Configuration: ConfigMaps and Secrets",
+   "fullTitle": "Day 6 - Configuration: ConfigMaps and Secrets",
+   "words": 5597,
+   "minutes": 24,
+   "part": "Part II · Running real apps",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "one-image-many-environments",
+     "text": "One image, many environments",
+     "level": 2
+    },
+    {
+     "id": "configmaps",
+     "text": "ConfigMaps",
+     "level": 2
+    },
+    {
+     "id": "getting-configuration-into-a-container",
+     "text": "Getting configuration into a container",
+     "level": 2
+    },
+    {
+     "id": "when-configuration-changes",
+     "text": "When configuration changes",
+     "level": 2
+    },
+    {
+     "id": "secrets",
+     "text": "Secrets",
+     "level": 2
+    },
+    {
+     "id": "base64-is-encoding-not-encryption",
+     "text": "Base64 is encoding, not encryption",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day07-health-checks-and-resources",
+   "order": 8,
+   "kind": "chapter",
+   "num": 7,
+   "label": "Day 7",
+   "title": "Health Checks and Resources",
+   "fullTitle": "Day 7 - Health Checks and Resources",
+   "words": 7316,
+   "minutes": 32,
+   "part": "Part III · Production habits",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-running-is-not-enough",
+     "text": "Why \"Running\" is not enough",
+     "level": 2
+    },
+    {
+     "id": "probes-three-questions-the-kubelet-asks",
+     "text": "Probes: three questions the kubelet asks",
+     "level": 2
+    },
+    {
+     "id": "requests-and-limits-telling-kubernetes-how-big-your-app-is",
+     "text": "Requests and limits: telling Kubernetes how big your app is",
+     "level": 2
+    },
+    {
+     "id": "quality-of-service-classes",
+     "text": "Quality of Service classes",
+     "level": 2
+    },
+    {
+     "id": "guard-rails-for-a-namespace-limitrange-and-resourcequota",
+     "text": "Guard rails for a namespace: LimitRange and ResourceQuota",
+     "level": 2
+    },
+    {
+     "id": "scaling-on-demand-metrics-server-and-the-horizontalpodautosc",
+     "text": "Scaling on demand: metrics-server and the HorizontalPodAutoscaler",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day08-storage-and-stateful-apps",
+   "order": 9,
+   "kind": "chapter",
+   "num": 8,
+   "label": "Day 8",
+   "title": "Storage and Stateful Apps",
+   "fullTitle": "Day 8 - Storage and Stateful Apps",
+   "words": 6816,
+   "minutes": 30,
+   "part": "Part III · Production habits",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "why-containers-forget",
+     "text": "Why containers forget",
+     "level": 2
+    },
+    {
+     "id": "volumes-storage-attached-to-a-pod",
+     "text": "Volumes: storage attached to a Pod",
+     "level": 2
+    },
+    {
+     "id": "persistent-storage-pv-pvc-and-storageclass",
+     "text": "Persistent storage: PV, PVC and StorageClass",
+     "level": 2
+    },
+    {
+     "id": "statefulsets-replicas-with-an-identity",
+     "text": "StatefulSets: replicas with an identity",
+     "level": 2
+    },
+    {
+     "id": "should-you-run-databases-on-kubernetes",
+     "text": "Should you run databases on Kubernetes?",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day09-workloads-and-scheduling",
+   "order": 10,
+   "kind": "chapter",
+   "num": 9,
+   "label": "Day 9",
+   "title": "More Workloads and Scheduling",
+   "fullTitle": "Day 9 - More Workloads and Scheduling",
+   "words": 6951,
+   "minutes": 30,
+   "part": "Part III · Production habits",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "choosing-a-workload",
+     "text": "Choosing a workload",
+     "level": 2
+    },
+    {
+     "id": "daemonsets-one-pod-on-every-node",
+     "text": "DaemonSets: one Pod on every node",
+     "level": 2
+    },
+    {
+     "id": "jobs-run-until-done",
+     "text": "Jobs: run until done",
+     "level": 2
+    },
+    {
+     "id": "cronjobs-jobs-on-a-schedule",
+     "text": "CronJobs: Jobs on a schedule",
+     "level": 2
+    },
+    {
+     "id": "how-the-scheduler-picks-a-node",
+     "text": "How the scheduler picks a node",
+     "level": 2
+    },
+    {
+     "id": "steering-pods-to-nodes",
+     "text": "Steering Pods to nodes",
+     "level": 2
+    },
+    {
+     "id": "maintenance-cordon-drain-and-disruption-budgets",
+     "text": "Maintenance: cordon, drain and disruption budgets",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day10-ingress-and-gateway-api",
+   "order": 11,
+   "kind": "chapter",
+   "num": 10,
+   "label": "Day 10",
+   "title": "Getting Traffic In: Ingress and Gateway API",
+   "fullTitle": "Day 10 - Getting Traffic In: Ingress and Gateway API",
+   "words": 7122,
+   "minutes": 31,
+   "part": "Part III · Production habits",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-outside-world-problem",
+     "text": "The outside-world problem",
+     "level": 2
+    },
+    {
+     "id": "ingress-the-first-answer",
+     "text": "Ingress: the first answer",
+     "level": 2
+    },
+    {
+     "id": "gateway-api-the-same-job-split-by-role",
+     "text": "Gateway API: the same job, split by role",
+     "level": 2
+    },
+    {
+     "id": "matching-requests-paths-and-headers",
+     "text": "Matching requests: paths and headers",
+     "level": 2
+    },
+    {
+     "id": "splitting-traffic-by-weight",
+     "text": "Splitting traffic by weight",
+     "level": 2
+    },
+    {
+     "id": "tls-termination-at-the-gateway",
+     "text": "TLS termination at the Gateway",
+     "level": 2
+    },
+    {
+     "id": "status-how-you-know-it-worked",
+     "text": "Status: how you know it worked",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day11-security-basics",
+   "order": 12,
+   "kind": "chapter",
+   "num": 11,
+   "label": "Day 11",
+   "title": "Security Basics",
+   "fullTitle": "Day 11 - Security Basics",
+   "words": 6210,
+   "minutes": 27,
+   "part": "Part IV · Operating with confidence",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "where-security-lives-the-4c-model",
+     "text": "Where security lives: the 4C model",
+     "level": 2
+    },
+    {
+     "id": "who-are-you-and-what-may-you-do",
+     "text": "Who are you, and what may you do?",
+     "level": 2
+    },
+    {
+     "id": "rbac-roles-and-bindings",
+     "text": "RBAC: Roles and bindings",
+     "level": 2
+    },
+    {
+     "id": "hardening-pods-with-securitycontext",
+     "text": "Hardening Pods with securityContext",
+     "level": 2
+    },
+    {
+     "id": "pod-security-a-namespace-that-says-no",
+     "text": "Pod Security: a namespace that says no",
+     "level": 2
+    },
+    {
+     "id": "networkpolicy-fences-between-pods",
+     "text": "NetworkPolicy: fences between Pods",
+     "level": 2
+    },
+    {
+     "id": "image-hygiene",
+     "text": "Image hygiene",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day12-packaging-kustomize-helm",
+   "order": 13,
+   "kind": "chapter",
+   "num": 12,
+   "label": "Day 12",
+   "title": "Packaging and Shipping: Kustomize and Helm",
+   "fullTitle": "Day 12 - Packaging and Shipping: Kustomize and Helm",
+   "words": 6343,
+   "minutes": 28,
+   "part": "Part IV · Operating with confidence",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-yaml-sprawl-problem",
+     "text": "The YAML sprawl problem",
+     "level": 2
+    },
+    {
+     "id": "kustomize-patches-on-plain-yaml",
+     "text": "Kustomize: patches on plain YAML",
+     "level": 2
+    },
+    {
+     "id": "helm-charts-values-and-releases",
+     "text": "Helm: charts, values and releases",
+     "level": 2
+    },
+    {
+     "id": "kustomize-or-helm",
+     "text": "Kustomize or Helm?",
+     "level": 2
+    },
+    {
+     "id": "shipping-from-commit-to-cluster",
+     "text": "Shipping: from commit to cluster",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day13-debugging-and-observability",
+   "order": 14,
+   "kind": "chapter",
+   "num": 13,
+   "label": "Day 13",
+   "title": "Debugging and Observability",
+   "fullTitle": "Day 13 - Debugging and Observability",
+   "words": 6798,
+   "minutes": 30,
+   "part": "Part IV · Operating with confidence",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "a-calm-way-to-debug",
+     "text": "A calm way to debug",
+     "level": 2
+    },
+    {
+     "id": "the-six-step-routine",
+     "text": "The six-step routine",
+     "level": 2
+    },
+    {
+     "id": "reading-the-common-failures",
+     "text": "Reading the common failures",
+     "level": 2
+    },
+    {
+     "id": "debug-containers-and-throwaway-pods",
+     "text": "Debug containers and throwaway Pods",
+     "level": 2
+    },
+    {
+     "id": "observability-logs-metrics-and-traces",
+     "text": "Observability: logs, metrics and traces",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day14-extending-kubernetes",
+   "order": 15,
+   "kind": "chapter",
+   "num": 14,
+   "label": "Day 14",
+   "title": "Extending Kubernetes",
+   "fullTitle": "Day 14 - Extending Kubernetes",
+   "words": 6209,
+   "minutes": 27,
+   "part": "Part V · The next level",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "the-api-server-as-a-platform",
+     "text": "The API server as a platform",
+     "level": 2
+    },
+    {
+     "id": "custom-resources-and-crds",
+     "text": "Custom resources and CRDs",
+     "level": 2
+    },
+    {
+     "id": "controllers-the-reconcile-loop-revisited",
+     "text": "Controllers: the reconcile loop, revisited",
+     "level": 2
+    },
+    {
+     "id": "operators-controllers-that-encode-know-how",
+     "text": "Operators: controllers that encode know-how",
+     "level": 2
+    },
+    {
+     "id": "admission-control-the-gate-in-front-of-etcd",
+     "text": "Admission control: the gate in front of etcd",
+     "level": 2
+    },
+    {
+     "id": "choosing-how-to-extend",
+     "text": "Choosing how to extend",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    }
+   ]
+  },
+  {
+   "slug": "day15-capstone-and-road-ahead",
+   "order": 16,
+   "kind": "chapter",
+   "num": 15,
+   "label": "Day 15",
+   "title": "Capstone and the Road Ahead",
+   "fullTitle": "Day 15 - Capstone and the Road Ahead",
+   "words": 9398,
+   "minutes": 41,
+   "part": "Part V · The next level",
+   "outline": [
+    {
+     "id": "at-a-glance",
+     "text": "At a glance",
+     "level": 2
+    },
+    {
+     "id": "todays-plan",
+     "text": "Today's plan",
+     "level": 2
+    },
+    {
+     "id": "fifteen-days-in-one-app",
+     "text": "Fifteen days in one app",
+     "level": 2
+    },
+    {
+     "id": "the-capstone-shelf-shop",
+     "text": "The capstone: Shelf Shop",
+     "level": 2
+    },
+    {
+     "id": "is-it-production-ready",
+     "text": "Is it production-ready?",
+     "level": 2
+    },
+    {
+     "id": "from-kind-to-a-managed-cluster",
+     "text": "From kind to a managed cluster",
+     "level": 2
+    },
+    {
+     "id": "certifications",
+     "text": "Certifications",
+     "level": 2
+    },
+    {
+     "id": "a-30-day-plan-after-the-book",
+     "text": "A 30-day plan after the book",
+     "level": 2
+    },
+    {
+     "id": "where-to-go-next",
+     "text": "Where to go next",
+     "level": 2
+    },
+    {
+     "id": "hands-on-lab",
+     "text": "Hands-on lab",
+     "level": 2
+    },
+    {
+     "id": "recall-cards",
+     "text": "Recall cards",
+     "level": 2
+    },
+    {
+     "id": "check-yourself",
+     "text": "Check yourself",
+     "level": 2
+    },
+    {
+     "id": "key-terms",
+     "text": "Key terms",
+     "level": 2
+    },
+    {
+     "id": "further-reading",
+     "text": "Further reading",
+     "level": 2
+    },
+    {
+     "id": "appendix-a---glossary",
+     "text": "Appendix A – Glossary",
+     "level": 2
+    },
+    {
+     "id": "appendix-b---kubectl-cheat-sheet",
+     "text": "Appendix B – kubectl cheat sheet",
+     "level": 2
+    },
+    {
+     "id": "appendix-c---kind-helm-and-kustomize-cheat-sheet",
+     "text": "Appendix C – kind, Helm and Kustomize cheat sheet",
+     "level": 2
+    },
+    {
+     "id": "appendix-d---yaml-templates",
+     "text": "Appendix D – YAML templates",
+     "level": 2
+    },
+    {
+     "id": "the-last-page",
+     "text": "The last page",
+     "level": 2
+    }
+   ]
+  }
+ ]
+}

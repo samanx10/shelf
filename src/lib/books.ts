@@ -7,16 +7,34 @@ export const SHELF = [
     hue: "ember",
     title: "How to Think in the AI Era",
     short: "How to Think",
+    cover: "How to Think",
     pitch: "Sharper thinking, deeper focus and better judgment when machines do the busywork.",
     unit: "chapter",
+    motif: "rings",
+    next: "kubernetes",
+  },
+  {
+    slug: "kubernetes",
+    hue: "ocean",
+    title: "Kubernetes from Zero",
+    short: "Kubernetes",
+    // A soft hyphen lets the word break on the small cover, where it is wider than the cover.
+    cover: "Kuber\u00ADnetes",
+    pitch: "From your first container to running real apps with confidence, one hour a day for 15 days.",
+    unit: "day",
+    motif: "wheel",
+    next: "envoy-gateway",
   },
   {
     slug: "envoy-gateway",
     hue: "violet",
     title: "From Zero to Envoy Gateway Contributor",
     short: "Envoy Gateway",
+    cover: "Envoy Gateway",
     pitch: "From networking basics to your first merged pull request, one hour a day for 15 days.",
     unit: "day",
+    motif: "lanes",
+    next: "how-to-think",
   },
 ] as const;
 
@@ -24,6 +42,12 @@ export type ShelfSlug = (typeof SHELF)[number]["slug"];
 
 export function shelfEntry(slug: string) {
   return SHELF.find((b) => b.slug === slug);
+}
+
+/** The book recommended when a reader finishes this one (Kubernetes leads into Envoy Gateway). */
+export function nextOnShelf(slug: string) {
+  const next = shelfEntry(slug)?.next;
+  return SHELF.find((b) => b.slug === next) ?? SHELF.find((b) => b.slug !== slug)!;
 }
 
 /** The heading a chapter is listed under: its part, or "Start here" / "Appendices". */

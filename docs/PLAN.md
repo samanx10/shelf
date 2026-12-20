@@ -5,6 +5,11 @@ Status: **prototype ready for review** (Phase 0 below). Nothing is deployed yet.
 
 - Books: *How to Think in the AI Era* (`~/inCoding/books/how-to-think-in-the-ai-era`) and
   *From Zero to Envoy Gateway Contributor* (`~/inCoding/books/envoy-gateway-book`).
+- Added 2026-12-21: *Kubernetes from Zero* (`~/inCoding/books/kubernetes-from-zero`, slug `kubernetes`, hue
+  **ocean** 215, cover motif "wheel"). A 15-day beginner book that links into the Envoy book with
+  site-relative links (`/envoy-gateway/day08-.../`); those open in the same tab on the site and print as plain
+  text in the PDF. Its spec is `kubernetes-from-zero/SPEC.md`. `SHELF[].next` picks the book recommended at
+  the end of each book (Kubernetes -> Envoy Gateway -> How to Think -> Kubernetes).
 - Site: `~/inCoding/books/books-site` (this repo).
 - Exporter: `~/inCoding/books/bookforge/export_web.py`.
 
@@ -184,11 +189,13 @@ Domain, Cloudflare deploy, Web Analytics (cookie-free), CI on every push.
 Prerequisites: Python 3.9 with `bookforge/.venv` (see `bookforge/README.md`), Node 24+, npm 11.
 
 ```bash
-# 1. Export both books (re-run after any edit to content/*.md)
+# 1. Export the books (re-run after any edit to content/*.md)
 cd ~/inCoding/books/bookforge
 .venv/bin/python bookforge.py ../how-to-think-in-the-ai-era --lint
 .venv/bin/python export_web.py ../how-to-think-in-the-ai-era ../books-site/content/how-to-think --slug how-to-think
 .venv/bin/python export_web.py ../envoy-gateway-book ../books-site/content/envoy-gateway --slug envoy-gateway
+.venv/bin/python bookforge.py ../kubernetes-from-zero --lint
+.venv/bin/python export_web.py ../kubernetes-from-zero ../books-site/content/kubernetes --slug kubernetes
 
 # 2. Build the site (prebuild copies diagrams and search indexes into public/books/)
 cd ../books-site
