@@ -36,6 +36,47 @@ const KEY = "shelf:v1";
 const EMPTY: ProgressState = { v: 1, last: {}, recent: [], chapters: {}, bookmark: null };
 
 let cached: ProgressState | null = null;
+
+// Chapters a rewrite removed. Saved places and marks that point at them would send the
+// reader to a missing page, so they are dropped when progress is loaded.
+const RETIRED: Record<string, string[]> = {
+  // Kubernetes went from 15 days to 55 days (December 2026).
+  kubernetes: [
+    "day01-containers-from-scratch",
+    "day02-why-kubernetes-first-cluster",
+    "day03-pods-and-yaml",
+    "day04-deployments-and-rollouts",
+    "day05-services-and-dns",
+    "day06-configmaps-and-secrets",
+    "day07-health-checks-and-resources",
+    "day08-storage-and-stateful-apps",
+    "day09-workloads-and-scheduling",
+    "day10-ingress-and-gateway-api",
+    "day11-security-basics",
+    "day12-packaging-kustomize-helm",
+    "day13-debugging-and-observability",
+    "day14-extending-kubernetes",
+    "day15-capstone-and-road-ahead",
+  ],
+};
+
+const retired = (book: string, chapter: string) => RETIRED[book]?.includes(chapter) ?? false;
+const live = (p: Position | null | undefined) => !!p && !retired(p.book, p.chapter);
+const liveKey = (key: string) => {
+  const [book, rest = ""] = key.split("/");
+  return !retired(book, rest.split("#")[0]);
+};
+
+function dropRetired(s: ProgressState): ProgressState {
+  return {
+    ...s,
+    last: Object.fromEntries(Object.entries(s.last).filter(([, p]) => live(p))),
+    recent: s.recent.filter(live),
+    chapters: Object.fromEntries(Object.entries(s.chapters).filter(([k]) => liveKey(k))),
+    bookmark: live(s.bookmark) ? s.bookmark : null,
+    cards: s.cards && Object.fromEntries(Object.entries(s.cards).filter(([k]) => liveKey(k))),
+  };
+}
 const listeners = new Set<() => void>();
 
 function read(): ProgressState {
@@ -43,7 +84,7 @@ function read(): ProgressState {
   try {
     const raw = localStorage.getItem(KEY);
     const parsed = raw ? (JSON.parse(raw) as ProgressState) : null;
-    cached = parsed && parsed.v === 1 ? { ...parsed, bookmark: parsed.bookmark ?? null } : EMPTY;
+    cached = parsed && parsed.v === 1 ? dropRetired({ ...parsed, bookmark: parsed.bookmark ?? null }) : EMPTY;
   } catch {
     cached = EMPTY;
   }

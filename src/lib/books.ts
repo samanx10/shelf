@@ -16,11 +16,11 @@ export const SHELF = [
   {
     slug: "kubernetes",
     hue: "ocean",
-    title: "Kubernetes from Zero",
+    title: "Kubernetes from Zero to Hero",
     short: "Kubernetes",
     // A soft hyphen lets the word break on the small cover, where it is wider than the cover.
     cover: "Kuber\u00ADnetes",
-    pitch: "From your first container to running real apps with confidence, one hour a day for 15 days.",
+    pitch: "From your first container to building, securing and fixing real clusters, ready for the CKA. 55 days, a lab every day.",
     unit: "day",
     motif: "wheel",
     next: "envoy-gateway",
@@ -69,6 +69,7 @@ export function chapterName(c: Pick<ChapterMeta, "label" | "title">): string {
 export function chapterChip(c: Pick<ChapterMeta, "kind" | "num">): string | null {
   if (c.kind === "chapter") return String(c.num).padStart(2, "0");
   if (c.kind === "appendix") return String(c.num ?? "");
+  if (c.kind === "lab") return "Lab";
   return null;
 }
 

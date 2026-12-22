@@ -19,7 +19,7 @@ export type OutlineItem = { id: string; text: string; level: number };
 export type ChapterMeta = {
   slug: string;
   order: number;
-  kind: "front" | "chapter" | "appendix";
+  kind: "front" | "chapter" | "lab" | "appendix";
   num: number | string | null;
   label: string;
   title: string;

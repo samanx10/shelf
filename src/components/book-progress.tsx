@@ -81,7 +81,9 @@ export function ChapterNav({ book, chapters, current }: { book: string; chapters
               <Link
                 href={`/${book}/${c.slug}/`}
                 aria-current={here ? "page" : undefined}
-                className={`relative flex items-start gap-2.5 rounded-[10px] px-2 py-1.5 leading-snug transition-colors ${
+                className={`relative flex items-start gap-2.5 rounded-[10px] py-1.5 pr-2 leading-snug transition-colors ${
+                  c.kind === "lab" ? "pl-6" : "pl-2"
+                } ${
                   here ? "bg-sk-accent-subtle font-medium text-sk-accent-subtle-fg" : "text-sk-muted hover:bg-sk-hover hover:text-sk-ink"
                 }`}
               >

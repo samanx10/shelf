@@ -5,7 +5,9 @@ Status: **prototype ready for review** (Phase 0 below). Nothing is deployed yet.
 
 - Books: *How to Think in the AI Era* (`~/inCoding/books/how-to-think-in-the-ai-era`) and
   *From Zero to Envoy Gateway Contributor* (`~/inCoding/books/envoy-gateway-book`).
-- Added 2026-12-21: *Kubernetes from Zero* (`~/inCoding/books/kubernetes-from-zero`, slug `kubernetes`, hue
+- Added 2026-12-21: *Kubernetes from Zero* (rewritten 2026-12-22 as *Kubernetes from Zero to Hero*: 55 days
+  following the CKA-2024 course roadmap, each day a chapter plus a step-by-step lab page, kind `lab` in
+  bookforge, shown indented under its day on the site) (`~/inCoding/books/kubernetes-from-zero`, slug `kubernetes`, hue
   **ocean** 215, cover motif "wheel"). A 15-day beginner book that links into the Envoy book with
   site-relative links (`/envoy-gateway/day08-.../`); those open in the same tab on the site and print as plain
   text in the PDF. Its spec is `kubernetes-from-zero/SPEC.md`. `SHELF[].next` picks the book recommended at

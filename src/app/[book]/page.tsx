@@ -97,8 +97,19 @@ export default async function BookPage({ params }: PageProps<"/[book]">) {
                     .join(" · ");
                   return (
                     <li key={c.slug}>
-                      <Link href={`/${slug}/${c.slug}/`} className="group flex items-center gap-4 px-4 py-4 transition-colors hover:bg-sk-hover sm:px-6">
-                        <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-sk-accent-subtle text-sm font-semibold text-sk-accent-subtle-fg tabular-nums">
+                      <Link
+                        href={`/${slug}/${c.slug}/`}
+                        className={`group flex items-center gap-4 py-4 pr-4 transition-colors hover:bg-sk-hover sm:pr-6 ${
+                          c.kind === "lab" ? "pl-8 sm:pl-14" : "pl-4 sm:pl-6"
+                        }`}
+                      >
+                        <span
+                          className={`grid size-10 shrink-0 place-items-center rounded-[10px] font-semibold tabular-nums ${
+                            c.kind === "lab"
+                              ? "border border-sk-accent-border text-xs text-sk-accent-text"
+                              : "bg-sk-accent-subtle text-sm text-sk-accent-subtle-fg"
+                          }`}
+                        >
                           {chip ?? <BookOpen className="size-4" aria-hidden />}
                         </span>
                         <span className="min-w-0 flex-1">
